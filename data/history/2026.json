@@ -1,5 +1,7 @@
 {
   "year": 2026,
+  "date": "2026-11-28",
+  "source": "data/events/2026.json",
   "participants": [
     "Svein",
     "Brita",
@@ -8,75 +10,827 @@
     "Jo Bjørnar",
     "Rannveig",
     "Knut",
-    "Stian"
+    "Stian",
+    "Stine"
   ],
   "categories": {
     "toilet": {
       "label": "Dobesøk",
       "counts": {
-        "Svein": 0.0,
-        "Brita": 0.0,
-        "Reid": 0.0,
-        "Liv Kjersti": 0.0,
-        "Jo Bjørnar": 0.0,
-        "Rannveig": 0.0,
-        "Knut": 0.0,
-        "Stian": 0.0
+        "Svein": 1,
+        "Brita": 1,
+        "Reid": 1,
+        "Liv Kjersti": 1,
+        "Jo Bjørnar": 1,
+        "Rannveig": 0,
+        "Knut": 1,
+        "Stian": 1,
+        "Stine": 1
       }
     },
     "spill": {
       "label": "Søling",
       "counts": {
-        "Svein": 0.0,
-        "Brita": 0.0,
-        "Reid": 0.0,
-        "Liv Kjersti": 0.0,
-        "Jo Bjørnar": 0.0,
-        "Rannveig": 0.0,
-        "Knut": 0.0,
-        "Stian": 0.0
+        "Svein": 1,
+        "Brita": 0,
+        "Reid": 1,
+        "Liv Kjersti": 1,
+        "Jo Bjørnar": 0,
+        "Rannveig": 0,
+        "Knut": 0,
+        "Stian": 2,
+        "Stine": 0
       }
     },
     "fart": {
       "label": "Fising/hikking/gupling",
       "counts": {
-        "Svein": 0.0,
-        "Brita": 0.0,
-        "Reid": 0.0,
-        "Liv Kjersti": 0.0,
-        "Jo Bjørnar": 0.0,
-        "Rannveig": 0.0,
-        "Knut": 0.0,
-        "Stian": 0.0
+        "Svein": 0,
+        "Brita": 0,
+        "Reid": 0,
+        "Liv Kjersti": 0,
+        "Jo Bjørnar": 2,
+        "Rannveig": 0,
+        "Knut": 0,
+        "Stian": 1,
+        "Stine": 0
       }
     },
     "idiocy": {
       "label": "Generell idioti",
       "counts": {
-        "Svein": 0.0,
-        "Brita": 0.0,
-        "Reid": 0.0,
-        "Liv Kjersti": 0.0,
-        "Jo Bjørnar": 0.0,
-        "Rannveig": 0.0,
-        "Knut": 0.0,
-        "Stian": 0.0
+        "Svein": 0,
+        "Brita": 0,
+        "Reid": 0,
+        "Liv Kjersti": 0,
+        "Jo Bjørnar": 1,
+        "Rannveig": 1,
+        "Knut": 0,
+        "Stian": 1,
+        "Stine": 0
       }
     },
     "offence": {
       "label": "Krenking",
       "counts": {
-        "Svein": 0.0,
-        "Brita": 0.0,
-        "Reid": 0.0,
-        "Liv Kjersti": 0.0,
-        "Jo Bjørnar": 0.0,
-        "Rannveig": 0.0,
-        "Knut": 0.0,
-        "Stian": 0.0
+        "Svein": 0,
+        "Brita": 0,
+        "Reid": 0,
+        "Liv Kjersti": 0,
+        "Jo Bjørnar": 2,
+        "Rannveig": 0,
+        "Knut": 0,
+        "Stian": 0,
+        "Stine": 0
+      }
+    },
+    "pulse": {
+      "label": "Puls",
+      "counts": {
+        "Reid": 73,
+        "Knut": 66,
+        "Svein": 98,
+        "Liv Kjersti": 89,
+        "Stine": 80,
+        "Rannveig": 70,
+        "Jo Bjørnar": 77,
+        "Brita": 82,
+        "Stian": 83
       }
     }
   },
-  "beers": [],
-  "notes": []
+  "beers": [
+    {
+      "order": 1,
+      "name": "Hansa - Juleøl (4,7%)",
+      "brewery": "Hansa",
+      "beer": "Juleøl",
+      "abv": 4.7,
+      "source": "butikk",
+      "style": "Juleøl (mørk lager)",
+      "time": "17:18",
+      "vinmonopoletId": null,
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 3.25,
+        "Brita": 3.25,
+        "Reid": 3.25,
+        "Liv Kjersti": 3.75,
+        "Jo Bjørnar": 3,
+        "Rannveig": 4,
+        "Knut": 2.75,
+        "Stian": 3.5,
+        "Stine": 4
+      },
+      "average": 3.4167,
+      "comments": []
+    },
+    {
+      "order": 2,
+      "name": "Hausnesbrogg&Mjøstølen bryggeri - Og eg - eg kjem frå Kinsarvik (7%)",
+      "brewery": "Hausnesbrogg&Mjøstølen bryggeri",
+      "beer": "Og eg - eg kjem frå Kinsarvik",
+      "abv": 7,
+      "source": "heimebrygg",
+      "style": "Kornøl / heimabrygg",
+      "time": "17:41",
+      "vinmonopoletId": null,
+      "untappdUrl": "https://untappd.com/b/hausnesbrogg-og-eg-eg-kjem-fra-kinsarvik-2026/7695991",
+      "scores": {
+        "Svein": 3,
+        "Brita": 3.5,
+        "Reid": 3,
+        "Liv Kjersti": 2.75,
+        "Jo Bjørnar": 3.5,
+        "Rannveig": 0.25,
+        "Knut": 2.5,
+        "Stian": 2.5,
+        "Stine": 1
+      },
+      "average": 2.4444,
+      "comments": []
+    },
+    {
+      "order": 3,
+      "name": "Hausnesbrogg&Mjøstølen bryggeri - Jolastøl (8,3%)",
+      "brewery": "Hausnesbrogg&Mjøstølen bryggeri",
+      "beer": "Jolastøl",
+      "abv": 8.3,
+      "source": "heimebrygg",
+      "style": "Vossaøl / heimabrygg",
+      "time": "17:55",
+      "vinmonopoletId": null,
+      "untappdUrl": "https://untappd.com/b/hausnesbrogg-jolastol-2026/7655739",
+      "scores": {
+        "Svein": 4.75,
+        "Brita": 4.75,
+        "Reid": 3.5,
+        "Liv Kjersti": 4,
+        "Jo Bjørnar": 4.5,
+        "Rannveig": 4,
+        "Knut": 3.25,
+        "Stian": 3,
+        "Stine": 1.25
+      },
+      "average": 3.6667,
+      "comments": []
+    },
+    {
+      "order": 4,
+      "name": "Ringnes - Julebokk (9%)",
+      "brewery": "Ringnes",
+      "beer": "Julebokk",
+      "abv": 9,
+      "source": "pol",
+      "style": "Mørk lager",
+      "time": "18:16",
+      "vinmonopoletId": "11297102",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 3.5,
+        "Brita": 3.5,
+        "Reid": 3.75,
+        "Liv Kjersti": 3.5,
+        "Jo Bjørnar": 4,
+        "Rannveig": 3.5,
+        "Knut": 4,
+        "Stian": 4,
+        "Stine": 4.25
+      },
+      "average": 3.7778,
+      "comments": []
+    },
+    {
+      "order": 5,
+      "name": "Kinn - Tomasmesse (10,5%)",
+      "brewery": "Kinn",
+      "beer": "Tomasmesse",
+      "abv": 10.5,
+      "source": "pol",
+      "style": "Klosterstil",
+      "time": "18:34",
+      "vinmonopoletId": "194301",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 4.5,
+        "Brita": 4.5,
+        "Reid": 4.5,
+        "Liv Kjersti": 4,
+        "Jo Bjørnar": 4.5,
+        "Rannveig": 3.75,
+        "Knut": 4.25,
+        "Stian": 4.5,
+        "Stine": 4.5
+      },
+      "average": 4.3333,
+      "comments": [
+        "Trur aldri eg har frose mindre i Granvin. – Stian"
+      ]
+    },
+    {
+      "order": 6,
+      "name": "Arvid Kvaløy - Red Amber Ale (6,5%)",
+      "brewery": "Arvid Kvaløy",
+      "beer": "Red Amber Ale",
+      "abv": 6.5,
+      "source": "heimebrygg",
+      "style": "Red Amber Ale / heimabrygg",
+      "time": "18:51",
+      "vinmonopoletId": null,
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 3.75,
+        "Brita": 4,
+        "Reid": 4,
+        "Liv Kjersti": 4,
+        "Jo Bjørnar": 3.5,
+        "Rannveig": 4,
+        "Knut": 4,
+        "Stian": 3.75,
+        "Stine": 4
+      },
+      "average": 3.8889,
+      "comments": [
+        "E' det øl oppi?"
+      ]
+    },
+    {
+      "order": 7,
+      "name": "RYGR - Nissepilt Gulrotkake & Jordbær Fatlagret (6,5%)",
+      "brewery": "RYGR",
+      "beer": "Nissepilt Gulrotkake & Jordbær Fatlagret",
+      "abv": 6.5,
+      "source": "pol",
+      "style": "Surøl",
+      "time": "19:00",
+      "vinmonopoletId": "21204602",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 4,
+        "Brita": 4,
+        "Reid": 4.25,
+        "Liv Kjersti": 4.5,
+        "Jo Bjørnar": 4.25,
+        "Rannveig": 4.25,
+        "Knut": 4.5,
+        "Stian": 4.75,
+        "Stine": 4
+      },
+      "average": 4.2778,
+      "comments": [
+        "Da e` jo glasur – Liv Kjersti",
+        "Ikkje kjøp dei i Arna! – Stian"
+      ]
+    },
+    {
+      "order": 8,
+      "name": "Nøgne Ø - Ekstra God Jul (15,5%)",
+      "brewery": "Nøgne Ø",
+      "beer": "Ekstra God Jul",
+      "abv": 15.5,
+      "source": "pol",
+      "style": "Spesial",
+      "time": "19:11",
+      "vinmonopoletId": "12269502",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 5,
+        "Brita": 4.75,
+        "Reid": 4.75,
+        "Liv Kjersti": 4.75,
+        "Jo Bjørnar": 4.75,
+        "Rannveig": 2.5,
+        "Knut": 4.75,
+        "Stian": 4.5,
+        "Stine": 3.75
+      },
+      "average": 4.3889,
+      "comments": [
+        "Da e'kje kaffe – Jo Bjørnar"
+      ]
+    },
+    {
+      "order": 9,
+      "name": "Damm - Cerveza de Navidad 2024 (6,5%)",
+      "brewery": "Damm",
+      "beer": "Cerveza de Navidad 2024",
+      "abv": 6.5,
+      "source": "pol",
+      "style": "Lys lager",
+      "time": "19:33",
+      "vinmonopoletId": "16434701",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 2.5,
+        "Brita": 2.75,
+        "Reid": 2.5,
+        "Liv Kjersti": 2.5,
+        "Jo Bjørnar": 2.25,
+        "Rannveig": 3,
+        "Knut": 2.5,
+        "Stian": 2,
+        "Stine": 3
+      },
+      "average": 2.5556,
+      "comments": [
+        "Dan va litt for lys. – Stine",
+        "Da lar jeg bare dyna ligge her. – Reid",
+        "Ser du forskjell på våre. – Stian",
+        "Ska noko te å gjera eit overgrep då. – Knut",
+        "Følte ikkje at rompehårene mine var joletradisjon. – Jo Bjørnar",
+        "Glitterfitta. – Liv Kjersti"
+      ]
+    },
+    {
+      "order": 10,
+      "name": "RYGR - Yuleblòt Quadruple Christmas BA (10,8%)",
+      "brewery": "RYGR",
+      "beer": "Yuleblòt Quadruple Christmas BA",
+      "abv": 10.8,
+      "source": "pol",
+      "style": "Klosterstil",
+      "time": "19:49",
+      "vinmonopoletId": "21204502",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 4.5,
+        "Brita": 4.75,
+        "Reid": 4.5,
+        "Liv Kjersti": 4.5,
+        "Jo Bjørnar": 4.5,
+        "Rannveig": 3.25,
+        "Knut": 4.5,
+        "Stian": 4,
+        "Stine": 3.5
+      },
+      "average": 4.2222,
+      "comments": [
+        "Mmmm. Det lukter mye lukt. – Rannveig"
+      ]
+    },
+    {
+      "order": 11,
+      "name": "Amundsen - Night Sleigher Double IPA (7,5%)",
+      "brewery": "Amundsen",
+      "beer": "Night Sleigher Double IPA",
+      "abv": 7.5,
+      "source": "pol",
+      "style": "India pale ale",
+      "time": "20:19",
+      "vinmonopoletId": "18693902",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 4.25,
+        "Brita": 4,
+        "Reid": 4.5,
+        "Liv Kjersti": 3,
+        "Jo Bjørnar": 3.75,
+        "Rannveig": 3.75,
+        "Knut": 3.75,
+        "Stian": 3.5,
+        "Stine": 3.5
+      },
+      "average": 3.7778,
+      "comments": []
+    },
+    {
+      "order": 12,
+      "name": "Kinn - Julefred (6,5%)",
+      "brewery": "Kinn",
+      "beer": "Julefred",
+      "abv": 6.5,
+      "source": "pol",
+      "style": "Scotch ale",
+      "time": "20:33",
+      "vinmonopoletId": "9520801",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 4.25,
+        "Brita": 4,
+        "Reid": 3.75,
+        "Liv Kjersti": 4,
+        "Jo Bjørnar": 4,
+        "Rannveig": 3.5,
+        "Knut": 4,
+        "Stian": 4,
+        "Stine": 4
+      },
+      "average": 3.9444,
+      "comments": [
+        "Sei når de er svoltne. Eg har pylsa. – Rannveig"
+      ]
+    },
+    {
+      "order": 13,
+      "name": "Amundsen - Krampus Imperial Stout (11,5%)",
+      "brewery": "Amundsen",
+      "beer": "Krampus Imperial Stout",
+      "abv": 11.5,
+      "source": "pol",
+      "style": "Porter & stout",
+      "time": "20:48",
+      "vinmonopoletId": "21180302",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 4,
+        "Brita": 5,
+        "Reid": 4.75,
+        "Liv Kjersti": 5,
+        "Jo Bjørnar": 4.5,
+        "Rannveig": 3,
+        "Knut": 4.25,
+        "Stian": 4,
+        "Stine": 4
+      },
+      "average": 4.2778,
+      "comments": [
+        "Har vi hatt den? – Rannveig"
+      ]
+    },
+    {
+      "order": 14,
+      "name": "Pomona Island - Well so could anyone DIPA (x Dankhouse) (8,1%)",
+      "brewery": "Pomona Island",
+      "beer": "Well so could anyone DIPA (x Dankhouse)",
+      "abv": 8.1,
+      "source": "pol",
+      "style": "India pale ale",
+      "time": "21:55",
+      "vinmonopoletId": "21108902",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 4,
+        "Brita": 4,
+        "Reid": 3.75,
+        "Liv Kjersti": 4.25,
+        "Jo Bjørnar": 4,
+        "Rannveig": 4,
+        "Knut": 3.5,
+        "Stian": 4.25,
+        "Stine": 4.25
+      },
+      "average": 4,
+      "comments": [
+        "Stoutete IPA. – Stian"
+      ]
+    },
+    {
+      "order": 15,
+      "name": "Raa Brewing - Habanero Julestout (10%)",
+      "brewery": "Raa Brewing",
+      "beer": "Habanero Julestout",
+      "abv": 10,
+      "source": "pol",
+      "style": "Porter & stout",
+      "time": "22:02",
+      "vinmonopoletId": "21204402",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 3.5,
+        "Brita": 3.5,
+        "Reid": 2.75,
+        "Liv Kjersti": 3.75,
+        "Jo Bjørnar": 3.5,
+        "Rannveig": 3,
+        "Knut": 3.25,
+        "Stian": 4,
+        "Stine": 3
+      },
+      "average": 3.3611,
+      "comments": [
+        "Det kommer frisk luft herfra. – Rannveig"
+      ]
+    },
+    {
+      "order": 16,
+      "name": "Jåttå - Riskrem (6%)",
+      "brewery": "Jåttå",
+      "beer": "Riskrem",
+      "abv": 6,
+      "source": "pol",
+      "style": "Surøl",
+      "time": "22:16",
+      "vinmonopoletId": "20016502",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 4,
+        "Brita": 3.5,
+        "Reid": 3.75,
+        "Liv Kjersti": 4.25,
+        "Jo Bjørnar": 3.75,
+        "Rannveig": 3.75,
+        "Knut": 4,
+        "Stian": 2.5,
+        "Stine": 3
+      },
+      "average": 3.6111,
+      "comments": []
+    },
+    {
+      "order": 17,
+      "name": "La Chouffe - Christmas Edition (8%)",
+      "brewery": "La Chouffe",
+      "beer": "Christmas Edition",
+      "abv": 8,
+      "source": "pol",
+      "style": "Lys ale",
+      "time": "22:27",
+      "vinmonopoletId": "19822702",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 2.5,
+        "Brita": 2.5,
+        "Reid": 2.5,
+        "Liv Kjersti": 3.25,
+        "Jo Bjørnar": 3,
+        "Rannveig": 2,
+        "Knut": 2.5,
+        "Stian": 3.25,
+        "Stine": 2.75
+      },
+      "average": 2.6944,
+      "comments": [
+        "Skjedde ikkje så mykje i munnen. – Stian"
+      ]
+    },
+    {
+      "order": 18,
+      "name": "7 Fjell - Lys i Luken Julesaison (6,5%)",
+      "brewery": "7 Fjell",
+      "beer": "Lys i Luken Julesaison",
+      "abv": 6.5,
+      "source": "pol",
+      "style": "Saison farmhouse ale",
+      "time": "22:52",
+      "vinmonopoletId": "18666902",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 3.5,
+        "Brita": 3.5,
+        "Reid": 3.5,
+        "Liv Kjersti": 3.5,
+        "Jo Bjørnar": 3.5,
+        "Rannveig": 3.75,
+        "Knut": 3.5,
+        "Stian": 4,
+        "Stine": 3.75
+      },
+      "average": 3.6111,
+      "comments": []
+    },
+    {
+      "order": 19,
+      "name": "Haandbryggeriet - Fatlagret Julebukk (10%)",
+      "brewery": "Haandbryggeriet",
+      "beer": "Fatlagret Julebukk",
+      "abv": 10,
+      "source": "pol",
+      "style": "Spesial",
+      "time": "23:04",
+      "vinmonopoletId": "21085302",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 3.5,
+        "Brita": 3.75,
+        "Reid": 3.5,
+        "Liv Kjersti": 3.5,
+        "Jo Bjørnar": 3.5,
+        "Rannveig": 2.5,
+        "Knut": 4,
+        "Stian": 4,
+        "Stine": 3.25
+      },
+      "average": 3.5,
+      "comments": []
+    },
+    {
+      "order": 20,
+      "name": "Haandbryggeriet - Premium Julebayer (5,5%)",
+      "brewery": "Haandbryggeriet",
+      "beer": "Premium Julebayer",
+      "abv": 5.5,
+      "source": "pol",
+      "style": "Spesial",
+      "time": "23:36",
+      "vinmonopoletId": "21085202",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 3.5,
+        "Brita": 3.25,
+        "Reid": 3.5,
+        "Liv Kjersti": 3.25,
+        "Jo Bjørnar": 3.25,
+        "Rannveig": 3,
+        "Knut": 3.25,
+        "Stian": 3.5,
+        "Stine": 3
+      },
+      "average": 3.2778,
+      "comments": []
+    },
+    {
+      "order": 21,
+      "name": "Hausnesbrogg&Mjøstølen bryggeri - Smårips (5,5%)",
+      "brewery": "Hausnesbrogg&Mjøstølen bryggeri",
+      "beer": "Smårips",
+      "abv": 5.5,
+      "source": "heimebrygg",
+      "style": "Farmhouse ale / heimabrygg",
+      "time": "23:42",
+      "vinmonopoletId": null,
+      "untappdUrl": "https://untappd.com/b/hausnesbrogg-smarips/7656923",
+      "scores": {
+        "Svein": 1,
+        "Brita": 2,
+        "Reid": 1.25,
+        "Liv Kjersti": 2,
+        "Jo Bjørnar": 1,
+        "Rannveig": null,
+        "Knut": 1,
+        "Stian": 0.5,
+        "Stine": 0.5
+      },
+      "average": 1.1563,
+      "comments": [
+        "No e` eg lei av øl."
+      ]
+    },
+    {
+      "order": 22,
+      "name": "Ølsmia - Juletre (6,5%)",
+      "brewery": "Ølsmia",
+      "beer": "Juletre",
+      "abv": 6.5,
+      "source": "pol",
+      "style": "Saison farmhouse ale",
+      "time": "23:50",
+      "vinmonopoletId": "21042302",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 0.75,
+        "Brita": 1,
+        "Reid": 0.75,
+        "Liv Kjersti": 0.5,
+        "Jo Bjørnar": 0.25,
+        "Rannveig": 0.5,
+        "Knut": 2,
+        "Stian": 1,
+        "Stine": 0.5
+      },
+      "average": 0.8056,
+      "comments": []
+    },
+    {
+      "order": 23,
+      "name": "Røros - Wheat Christmas (6,2%)",
+      "brewery": "Røros",
+      "beer": "Wheat Christmas",
+      "abv": 6.2,
+      "source": "pol",
+      "style": "Hveteøl",
+      "time": "23:51",
+      "vinmonopoletId": "19899802",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 3.5,
+        "Brita": 3.25,
+        "Reid": 3.25,
+        "Liv Kjersti": 3,
+        "Jo Bjørnar": 3,
+        "Rannveig": 3,
+        "Knut": 3.25,
+        "Stian": 3,
+        "Stine": 3.25
+      },
+      "average": 3.1667,
+      "comments": []
+    },
+    {
+      "order": 24,
+      "name": "Ringnes - Schous Juleøl (4,5%)",
+      "brewery": "Ringnes",
+      "beer": "Schous Juleøl",
+      "abv": 4.5,
+      "source": "butikk",
+      "style": "Juleøl",
+      "time": "23:58",
+      "vinmonopoletId": null,
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 2.75,
+        "Brita": 3,
+        "Reid": 3,
+        "Liv Kjersti": 3,
+        "Jo Bjørnar": 3,
+        "Rannveig": 3.75,
+        "Knut": 3.5,
+        "Stian": 3.25,
+        "Stine": 3.25
+      },
+      "average": 3.1667,
+      "comments": [
+        "Når du Liv Kjersti lyser, så kjem eg med ein gong. – Svein"
+      ]
+    },
+    {
+      "order": 25,
+      "name": "Salikatt - Juleglød 2026 (10%)",
+      "brewery": "Salikatt",
+      "beer": "Juleglød 2026",
+      "abv": 10,
+      "source": "pol",
+      "style": "Klosterstil",
+      "time": "00:11",
+      "vinmonopoletId": "14849602",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 3.75,
+        "Brita": 1.25,
+        "Reid": 3.25,
+        "Liv Kjersti": 0,
+        "Jo Bjørnar": 3.5,
+        "Rannveig": 3.25,
+        "Knut": 3.25,
+        "Stian": 3.5,
+        "Stine": 3
+      },
+      "average": 2.75,
+      "comments": []
+    },
+    {
+      "order": 26,
+      "name": "Monkey Brew - Wild Hunt Christmas Red Lager (5,1%)",
+      "brewery": "Monkey Brew",
+      "beer": "Wild Hunt Christmas Red Lager",
+      "abv": 5.1,
+      "source": "pol",
+      "style": "Red/amber",
+      "time": "00:21",
+      "vinmonopoletId": "18673802",
+      "untappdUrl": null,
+      "scores": {
+        "Svein": 3,
+        "Brita": 3,
+        "Reid": 3,
+        "Liv Kjersti": 2,
+        "Jo Bjørnar": 3,
+        "Rannveig": 2.25,
+        "Knut": 3,
+        "Stian": 3.75,
+        "Stine": 3
+      },
+      "average": 2.8889,
+      "comments": [
+        "E` det noen som har lyst til å bytte halebein med meg? – Rannveig"
+      ]
+    }
+  ],
+  "notes": [],
+  "pulseRounds": [
+    {
+      "label": "Start",
+      "time": "17:20",
+      "values": {
+        "Reid": 69,
+        "Knut": 58,
+        "Svein": 109,
+        "Liv Kjersti": 79,
+        "Stine": 76,
+        "Rannveig": 95,
+        "Jo Bjørnar": 95,
+        "Brita": 68,
+        "Stian": 75
+      }
+    },
+    {
+      "label": "Jubileumsmåling",
+      "time": "20:38",
+      "values": {
+        "Rannveig": 74,
+        "Jo Bjørnar": 85,
+        "Knut": 62,
+        "Svein": 92,
+        "Reid": 71,
+        "Brita": 76,
+        "Liv Kjersti": 81,
+        "Stian": 88,
+        "Stine": 80
+      }
+    },
+    {
+      "label": "Slutt",
+      "time": "00:34",
+      "values": {
+        "Liv Kjersti": 89,
+        "Jo Bjørnar": 77,
+        "Svein": 98,
+        "Brita": 82,
+        "Reid": 73,
+        "Rannveig": 70,
+        "Knut": 66,
+        "Stian": 83,
+        "Stine": 80
+      }
+    }
+  ]
 }

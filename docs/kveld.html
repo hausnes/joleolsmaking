@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="nn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kvelden – Joleølsmakinga</title>
+  <meta name="description" content="Heile kvelden, øl for øl: karakterar, sitat, kaos og puls frå joleølsmakinga.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕯️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero { padding-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2.8rem, 10vw, 7rem); }
+    .photo { margin: 0 auto 1.6rem; max-width: 64rem; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+      box-shadow: 0 20px 60px rgba(0,0,0,.55); position: relative; }
+    .photo img { display: block; width: 100%; height: auto; }
+    .photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1.2rem 0.9rem; text-align: left;
+      font: italic 500 1rem Fraunces, serif; color: var(--ink); background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.7rem; max-width: 64rem; margin: 0 auto; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 0.5rem; text-align: center; }
+    .stat b { display: block; font: 900 clamp(1.6rem, 4.5vw, 2.3rem)/1.1 Fraunces, serif; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Pall og botn */
+    .podium .step .block { flex-direction: column; gap: .2rem; }
+    .podium .step img { height: 70px; object-fit: contain; display: block; margin: 0 auto .4rem; }
+    .flop { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin-top: 1.4rem; }
+    .flop .card { display: flex; gap: 1rem; align-items: center; border-color: rgba(255,107,94,.35); background: rgba(217,67,59,.08); }
+    .flop img { width: 56px; height: 80px; object-fit: contain; flex: none; }
+    .flop b.sc { font: 900 2rem Fraunces, serif; color: var(--red2); display: block; }
+    .flop .nm { font-weight: 700; }
+    .flop .rec { font-size: .82rem; color: var(--gold2); }
+
+    /* Kåringar */
+    .awards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 0.8rem; }
+    .award { text-align: center; padding: 1.1rem 0.9rem; }
+    .award .emo { font-size: 2.2rem; }
+    .award h3 { font-size: 1.15rem; margin: .2rem 0 .1rem; }
+    .award .sub { font-size: .78rem; color: var(--faint); }
+    .award .who { font: 700 1.05rem/1.3 Fraunces, serif; color: var(--gold2); margin: .5rem 0 .2rem; }
+    .award .who a { color: inherit; text-decoration: none; }
+    .award .who a:hover { text-decoration: underline; }
+    .award .val { font-size: .85rem; color: var(--muted); }
+
+    /* Tidslinje */
+    .tl { position: relative; max-width: 56rem; margin: 0 auto; --tcol: 4.4rem; }
+    .tl::before { content: ""; position: absolute; left: calc(var(--tcol) + .5rem); top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(var(--mint), var(--gold) 50%, var(--red)); opacity: .5; }
+    .tl-item { display: grid; grid-template-columns: var(--tcol) 1fr; gap: 1.4rem; position: relative; margin-bottom: 1rem; scroll-margin-top: 80px; }
+    .tl-item::before { content: ""; position: absolute; left: calc(var(--tcol) + .5rem - 5px); top: 1.15rem; width: 12px; height: 12px;
+      border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); z-index: 1; }
+    .tl-item.minor::before { width: 8px; height: 8px; left: calc(var(--tcol) + .5rem - 3px); top: .95rem; border-color: var(--faint); }
+    .tl-time { text-align: right; font: 700 1rem Inter; color: var(--gold); padding-top: .85rem; font-variant-numeric: tabular-nums; }
+    .tl-item.minor .tl-time { color: var(--faint); font-weight: 600; font-size: .88rem; padding-top: .6rem; }
+    .tl-note { padding: .55rem .9rem; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px dashed var(--line); font-size: .92rem; color: var(--muted); }
+    .tl-note b { color: var(--ink); }
+    .tl-note.pulse { border-style: solid; border-color: rgba(255,107,94,.35); background: rgba(217,67,59,.07); }
+    .tl-note .pills { margin-top: .45rem; }
+    .tl-note .pill.max { background: rgba(255,107,94,.3); color: #fff; }
+
+    .beer { padding: 0; overflow: hidden; display: grid; grid-template-columns: 110px 1fr; transition: border-color .25s; }
+    .beer:target, .beer.hl { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 10px 40px rgba(242,193,78,.15); }
+    .beer .pic { background: radial-gradient(circle at 50% 45%, #fff, #efe6d2 70%); display: flex; align-items: center; justify-content: center; position: relative; min-height: 150px; }
+    .beer .pic img { width: 100%; height: 100%; max-height: 210px; object-fit: contain; mix-blend-mode: multiply; padding: .5rem; }
+    .beer .pic img.photo { position: absolute; inset: 0; max-height: none; object-fit: cover; mix-blend-mode: normal; padding: 0; }
+    .beer .pic .nr { position: absolute; top: .45rem; left: .45rem; z-index: 1; font: 700 .75rem Inter; color: #fff; background: rgba(0,0,0,.55); border-radius: 99px; padding: .1rem .5rem; }
+    .beer .body { padding: .9rem 1.1rem 1rem; display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+    .beer .top { display: flex; gap: .8rem; align-items: flex-start; }
+    .beer .top > div:first-child { flex: 1; min-width: 0; }
+    .beer h3 { font-size: 1.3rem; }
+    .beer .meta { color: var(--muted); font-size: .82rem; margin-top: .15rem; }
+    .score { text-align: center; flex: none; min-width: 4.6rem; }
+    .score b { display: block; font: 900 2rem/1 Fraunces, serif; font-variant-numeric: tabular-nums; }
+    .score span { font-size: .72rem; color: var(--faint); white-space: nowrap; }
+    .tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .tag { font-size: .74rem; font-weight: 600; border-radius: 99px; padding: .12rem .55rem; background: rgba(255,255,255,.08); }
+    .tag.gold { background: rgba(242,193,78,.22); color: var(--gold2); }
+    .tag.red { background: rgba(255,107,94,.2); color: #ffb3ab; }
+    .tag.mint { background: rgba(143,224,176,.15); color: var(--mint); }
+    .scores { display: flex; flex-wrap: wrap; gap: .25rem; }
+    .sp { font-size: .74rem; border-radius: 6px; padding: .08rem .4rem; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .sp i { font-style: normal; opacity: .75; margin-right: .25rem; }
+    .sp.na { background: rgba(255,255,255,.08); color: var(--faint); }
+    .says { margin: 0; padding: 0; list-style: none; display: grid; gap: .35rem; }
+    .says li { background: #f6efdc; color: #2b2014; border-radius: 4px 14px 14px 14px; padding: .4rem .75rem; font: italic 600 .98rem/1.35 Fraunces, serif; }
+    .says li small { font: 500 .72rem Inter; color: #6f5a3b; margin-left: .4rem; font-style: normal; }
+    .chaos { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .chaos span { font-size: .76rem; border: 1px solid var(--line); border-radius: 99px; padding: .08rem .55rem; color: var(--muted); }
+    .prev { font-size: .82rem; color: var(--muted); border-top: 1px solid var(--grid); padding-top: .45rem; }
+    .prev b { color: var(--gold); }
+    .up { color: var(--mint); } .down { color: var(--red2); }
+    .beer details { font-size: .84rem; color: var(--muted); }
+    .beer summary { cursor: pointer; color: var(--faint); font-size: .78rem; }
+    .beer details p { margin: .3rem 0 0; }
+    .tl-controls { display: flex; justify-content: center; gap: .4rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+
+    /* Diagram */
+    .legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: center; font-size: .82rem; color: var(--muted); margin-top: .6rem; }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: .3rem; }
+
+    /* Dommarar */
+    .judges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: .8rem; }
+    .judge h3 { font-size: 1.3rem; display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+    .judge h3 small { font: 700 1.5rem Fraunces, serif; color: var(--gold); }
+    .judge p { margin: .3rem 0; font-size: .86rem; color: var(--muted); }
+    .judge p b { color: var(--ink); font-weight: 600; }
+    .judge .new { font-size: .72rem; background: rgba(138,182,255,.2); color: #b9d2ff; border-radius: 99px; padding: .05rem .5rem; margin-left: .3rem; font-family: Inter; font-weight: 600; }
+
+    .outro { display: grid; gap: 1rem; justify-items: center; text-align: center; }
+    .links { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+    .btn { display: inline-block; padding: .7rem 1.2rem; border-radius: 99px; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-weight: 600; }
+    .btn:hover { background: var(--gold); color: #2a1d05; }
+    .topnav .links { gap: .3rem; }
+
+    @media (max-width: 700px) {
+      .tl { --tcol: 2.9rem; }
+      .tl-item { gap: 1rem; }
+      .tl-time { font-size: .82rem; }
+      .beer { grid-template-columns: 76px 1fr; }
+      .beer .pic { min-height: 120px; }
+      .beer h3 { font-size: 1.1rem; }
+      .score b { font-size: 1.6rem; }
+      .score { min-width: 3.6rem; }
+      .podium .step img { height: 50px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="lights" aria-hidden="true"></div>
+
+  <nav class="topnav">
+    <a href="./" class="brand">🍺 Joleøl</a>
+    <div class="links">
+      <a href="#pallen">Pallen</a>
+      <a href="#kaaringar">Kåringane</a>
+      <a href="#kurva">Kveldskurva</a>
+      <a href="#tidslinja">Tidslinja</a>
+      <a href="#kartet">Karakterkartet</a>
+      <a href="#dommarar">Dommarane</a>
+      <a href="#puls">Pulsen</a>
+      <a href="./">← Alle år</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <p class="kicker" id="kicker">Joleølsmakinga</p>
+    <h1 id="title">Kvelden</h1>
+    <p class="lede" id="lede"></p>
+    <figure class="photo" id="heroPhoto" hidden></figure>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <main>
+    <section id="pallen">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>Pallen og botnen</h2>
+        <p id="pallenText"></p>
+      </div>
+      <div class="podium" id="podium"></div>
+      <div class="flop" id="flop"></div>
+    </section>
+
+    <section id="kaaringar">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>Kåringane</h2>
+        <p>Slik dei vart viste på storskjermen då kvelden var over.</p>
+      </div>
+      <div class="awards" id="awards"></div>
+    </section>
+
+    <section id="kurva">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>Kveldskurva</h2>
+        <p>Snittkarakteren til kvart øl, plassert på klokka då det kom på bordet. Hald over eit punkt for detaljar, trykk for å hoppe til ølet i tidslinja.</p>
+      </div>
+      <div class="card chart" id="chartCurve"></div>
+      <p class="note" id="curveNote"></p>
+    </section>
+
+    <section id="tidslinja">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>Tidslinja</h2>
+        <p>Heile kvelden frå første glas til siste karakter: kva me drakk, kva me meinte, kva som vart sagt og kva som gjekk gale.</p>
+      </div>
+      <div class="tl-controls" id="tlControls"></div>
+      <div class="tl" id="timeline"></div>
+    </section>
+
+    <section id="kartet">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>Karakterkartet</h2>
+        <p>Kvar einaste karakter frå kvelden. Rader er smakarar, kolonner er øla i rekkjefølgja dei vart smakte.</p>
+      </div>
+      <div class="card chart" id="chartHeat"></div>
+    </section>
+
+    <section id="dommarar">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <h2>Dommarane</h2>
+        <p>Kven var snill, kven var streng, og kven gjekk sine eigne vegar? Sortert frå snillast til strengast.</p>
+      </div>
+      <div class="judges" id="judges"></div>
+    </section>
+
+    <section id="puls">
+      <div class="sec-head">
+        <span class="sec-num">07</span>
+        <h2>Pulsen</h2>
+        <p id="pulseText">Kva gjer joleøl med hjartet?</p>
+      </div>
+      <div class="card chart" id="chartPulse"></div>
+    </section>
+
+    <section id="slutt">
+      <div class="outro">
+        <figure class="photo" id="outroPhoto" hidden></figure>
+        <div class="links">
+          <a class="btn" href="lineup.html" id="lineupLink">🎁 Sjå lineupen med alle øla</a>
+          <a class="btn" href="./">📊 Statistikk frå alle år</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="small">Registrert live på kvelden med joleøl-appen. Nokre sitat er utelatne. Skål og god jol! 🎄</p>
+  </footer>
+
+  <div id="tip" role="tooltip"></div>
+  <script>
+  (() => {
+    "use strict";
+    const $ = (s) => document.querySelector(s);
+    const NS = "http://www.w3.org/2000/svg";
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const nf = (x, d = 2) => (x == null ? "–" : x.toLocaleString("nn-NO", { minimumFractionDigits: d, maximumFractionDigits: d }));
+    const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+    const clock = (iso) => new Date(iso).toLocaleTimeString("nb-NO", { timeZone: "Europe/Oslo", hour: "2-digit", minute: "2-digit" });
+    const ms = (iso) => Date.parse(iso);
+    const dur = (min) => (min >= 60 ? `${Math.floor(min / 60)} t ${min % 60} min` : `${min} min`);
+    const listNames = (a) => a.length > 1 ? `${a.slice(0, -1).join(", ")} og ${a.at(-1)}` : a.join("");
+    // ≤1,5 = raud, 3 = gul, ≥4,75 = grøn
+    const scoreColor = (v, l = 46) => `hsl(${Math.max(0, Math.min(1, (v - 1.5) / 3.25)) * 125}, 68%, ${l}%)`;
+    const COLORS = ["#f2c14e", "#ff6b5e", "#8fe0b0", "#8ab6ff", "#e79cff", "#ffa94d", "#5ad1d1", "#f7f1e3", "#b5e86b", "#ff8fb1"];
+    const ICON = { toilet: "🚽", spill: "💦", fart: "💨", idiocy: "🤪", offence: "😤" };
+    const VERB = { toilet: "på do", spill: "sølte", fart: "fis/hikk", idiocy: "idioti", offence: "krenka" };
+
+    function el(tag, attrs = {}, parent) {
+      const e = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v);
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    function svg(container, w, h) {
+      container.innerHTML = "";
+      const s = el("svg", { viewBox: `0 0 ${w} ${h}`, role: "img" });
+      container.appendChild(s);
+      return s;
+    }
+    const scale = (d0, d1, r0, r1) => (v) => r0 + ((v - d0) / (d1 - d0)) * (r1 - r0);
+    function text(s, x, y, str, attrs = {}) {
+      const t = el("text", { x, y, ...attrs }, s);
+      t.textContent = str;
+      return t;
+    }
+    const tip = $("#tip");
+    function bindTip(node, html) {
+      const move = (e) => {
+        const p = e.touches ? e.touches[0] : e;
+        const r = tip.getBoundingClientRect();
+        let x = p.clientX + 14, y = p.clientY + 14;
+        if (x + r.width > innerWidth - 8) x = p.clientX - r.width - 14;
+        if (y + r.height > innerHeight - 8) y = p.clientY - r.height - 14;
+        tip.style.left = `${Math.max(8, x)}px`;
+        tip.style.top = `${Math.max(8, y)}px`;
+      };
+      const show = (e) => { tip.innerHTML = html; tip.classList.add("on"); move(e); };
+      node.addEventListener("mouseenter", show);
+      node.addEventListener("mousemove", move);
+      node.addEventListener("mouseleave", () => tip.classList.remove("on"));
+      node.addEventListener("touchstart", show, { passive: true });
+    }
+    document.addEventListener("touchstart", (e) => { if (!(e.target instanceof SVGElement)) tip.classList.remove("on"); }, { passive: true });
+
+    // Snø
+    (() => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const c = $("#snow"), ctx = c.getContext("2d");
+      let W, H, F;
+      const size = () => {
+        W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio;
+        F = Array.from({ length: Math.min(110, innerWidth / 11 | 0) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 2 + .6) * devicePixelRatio, s: Math.random() * .6 + .25, d: Math.random() * 6 }));
+      };
+      size(); addEventListener("resize", size);
+      (function t(m) {
+        ctx.clearRect(0, 0, W, H); ctx.fillStyle = "rgba(255,255,255,.7)";
+        for (const f of F) { f.y += f.s * devicePixelRatio; f.x += Math.sin(m / 1600 + f.d) * .35; if (f.y > H) { f.y = -5; f.x = Math.random() * W; } ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); }
+        requestAnimationFrame(t);
+      })(0);
+    })();
+
+    const wanted = Number(new URLSearchParams(location.search).get("år") || new URLSearchParams(location.search).get("y")) || null;
+    fetch("kveld/index.json")
+      .then((r) => r.json())
+      .then((idx) => {
+        const y = idx.years.includes(wanted) ? wanted : idx.years.at(-1);
+        return fetch(`kveld/${y}/data.json`).then((r) => r.json());
+      })
+      .then(render)
+      .catch((e) => { $("main").innerHTML = `<p class="note">Klarte ikkje å laste kvelden (${esc(e.message)}).</p>`; });
+
+    function render(K) {
+      const base = `kveld/${K.year}/`;
+      const B = K.beers;
+      const byNr = Object.fromEntries(B.map((b) => [b.nr, b]));
+      const P = K.participants;
+      const allScores = B.flatMap((b) => Object.values(b.scores).filter((v) => v != null));
+      const ranked = [...B].filter((b) => b.avg != null).sort((a, b) => a.rank - b.rank);
+      const first = B[0], last = B.at(-1);
+      const endMs = Math.max(...B.map((b) => ms(b.end ?? b.start)), ...K.pulse.map((r) => ms(r.at)));
+      const totalMin = Math.round((endMs - ms(first.start)) / 60000);
+      const day = new Date(first.start).toLocaleDateString("nn-NO", { timeZone: "Europe/Oslo", weekday: "long", day: "numeric", month: "long" });
+      const personColor = Object.fromEntries(P.map((p, i) => [p, COLORS[i % COLORS.length]]));
+      const award = (t) => K.awards.find((a) => a.title.startsWith(t));
+      const winner = ranked[0], loser = ranked.at(-1);
+
+      document.title = `Kvelden ${K.year} – Joleølsmakinga`;
+      $("#kicker").textContent = `${day} ${K.year} · kapittel ${K.chapter}`;
+      $("#title").textContent = `Kvelden ${K.year}`;
+      $("#lede").innerHTML = `${B.length} joleøl, ${P.length} smakarar og ${dur(totalMin)} frå første glas til siste karakter.
+        ${esc(winner.name)} gjekk heilt til topps, medan ${esc(loser.name)} ${loser.allTimeRank === K.context.allTimeBeers ? "sette ny botnrekord" : "enda i bøtta"}.`;
+
+      const photo = (fig, file, caption) => {
+        if (!file) return;
+        fig.hidden = false;
+        fig.innerHTML = `<img src="${base}${esc(file)}" alt="${esc(caption)}" loading="lazy"><figcaption>${esc(caption)}</figcaption>`;
+      };
+      photo($("#heroPhoto"), K.photos[0], `Rundt bordet, ${day} ${K.year}`);
+      photo($("#outroPhoto"), K.photos[1], "Skål, og takk for i år! 🎄");
+
+      const ev = (t) => K.incidents.filter((i) => i.type === t).length;
+      const home = B.filter((b) => b.home).length;
+      $("#stats").innerHTML = [
+        [B.length, "øl"],
+        [P.length, "smakarar"],
+        [nf(K.context.avg), `snitt (nr. ${K.context.yearRank} av ${K.context.nYears} år)`],
+        [allScores.length, "karakterar gitt"],
+        [`${Math.floor(totalMin / 60)}:${String(totalMin % 60).padStart(2, "0")}`, "timar ved bordet"],
+        [home, "heimabrygg"],
+        [K.quotes.length, "sitat"],
+        [ev("toilet"), "dobesøk"],
+        [ev("spill"), "sølingar"],
+      ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+
+      // ----- Pallen -----
+      const img = (b) => (b.image ? `<img src="${base}${esc(b.image)}" alt="" loading="lazy">` : "");
+      const [p1, p2, p3] = ranked;
+      $("#podium").innerHTML = [[p2, "s2", "🥈"], [p1, "s1", "🥇"], [p3, "s3", "🥉"]]
+        .filter(([b]) => b)
+        .map(([b, c, m]) => `<div class="step ${c}"><a href="#nr-${b.nr}" style="color:inherit;text-decoration:none"><div class="who">${img(b)}<span class="medal">${m}</span>${esc(b.name)}<div class="yr">øl nr. ${b.nr} · ${clock(b.start)}</div></div></a><div class="block">${nf(b.avg)}</div></div>`)
+        .join("");
+      const bottom = ranked.slice(-3).reverse();
+      $("#flop").innerHTML = bottom.map((b) => `<a class="card" href="#nr-${b.nr}" style="color:inherit;text-decoration:none">${img(b)}<div>
+          <span class="nm">🪣 ${esc(b.name)}</span><b class="sc">${nf(b.avg)}</b>
+          <span class="rec">${b.allTimeRank === K.context.allTimeBeers ? "Lågaste snitt nokon gong!" : b.allTimeRank > K.context.allTimeBeers - 5 ? `Nr. ${K.context.allTimeBeers - b.allTimeRank + 1} frå botnen gjennom alle tider` : `Plass ${b.rank} av ${B.length}`}</span></div></a>`).join("");
+      const prevWinner = K.context.prevYear?.top?.[0];
+      $("#pallenText").innerHTML = `${esc(winner.name)} vann med ${nf(winner.avg)}${prevWinner ? ` (i fjor vann ${esc(prevWinner.name)} med ${nf(prevWinner.avg)})` : ""}. Botnen var djupare enn nokon gong.`;
+      if (loser.allTimeRank !== K.context.allTimeBeers) $("#pallenText").innerHTML = `${esc(winner.name)} vann med ${nf(winner.avg)}.`;
+
+      // ----- Kåringar -----
+      $("#awards").innerHTML = K.awards.map((a) => {
+        let who = a.names.map(esc).join(", ");
+        if (a.nrs?.length) who = a.nrs.map((n) => `<a href="#nr-${n}">${esc(byNr[n].name)}</a>`).join(", ");
+        else if (a.names.length > 2 && a.names.length >= P.length - 2) who = `Alle utanom ${listNames(P.filter((p) => !a.names.includes(p)).map(esc))}`;
+        return `<div class="card award"><div class="emo">${a.icon}</div><h3>${esc(a.title)}</h3>${a.subtitle ? `<div class="sub">${esc(a.subtitle)}</div>` : ""}
+          <div class="who">${who}</div><div class="val">${esc(a.value ?? "")}</div></div>`;
+      }).join("");
+
+      // ----- Pausar -----
+      const pauses = [];
+      B.forEach((b, i) => {
+        const next = B[i + 1];
+        if (!next || !b.end) return;
+        const gap = Math.round((ms(next.start) - ms(b.end)) / 60000);
+        if (gap >= 25) pauses.push({ from: b.end, to: next.start, min: gap, after: b.nr });
+      });
+
+      // ----- Kveldskurva -----
+      {
+        const W = 960, H = 380, m = { l: 40, r: 24, t: 40, b: 56 };
+        const s = svg($("#chartCurve"), W, H);
+        const t0 = ms(first.start) - 10 * 60000, t1 = endMs + 10 * 60000;
+        const x = scale(t0, t1, m.l, W - m.r), y = scale(0, 5, H - m.b, m.t);
+        const g = el("g", { class: "grid" }, s);
+        for (let v = 0; v <= 5; v++) {
+          el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, g);
+          text(s, m.l - 8, y(v) + 4, v, { "text-anchor": "end" });
+        }
+        const h0 = new Date(t0); h0.setMinutes(0, 0, 0);
+        for (let t = h0.getTime() + 3600000; t < t1; t += 3600000) {
+          el("line", { x1: x(t), x2: x(t), y1: m.t, y2: H - m.b }, g);
+          text(s, x(t), H - m.b + 18, clock(new Date(t).toISOString()), { "text-anchor": "middle" });
+        }
+        for (const p of pauses) {
+          el("rect", { x: x(ms(p.from)), y: m.t, width: x(ms(p.to)) - x(ms(p.from)), height: H - m.t - m.b, fill: "rgba(138,182,255,0.08)" }, s);
+          text(s, (x(ms(p.from)) + x(ms(p.to))) / 2, m.t + 14, `pause ${p.min} min`, { "text-anchor": "middle", "font-size": 11, fill: "#8ab6ff" });
+        }
+        const avgY = y(K.context.avg);
+        el("line", { x1: m.l, x2: W - m.r, y1: avgY, y2: avgY, stroke: "#f2c14e", "stroke-dasharray": "5 5", opacity: 0.6 }, s);
+        text(s, W - m.r, avgY - 6, `snitt ${nf(K.context.avg)}`, { "text-anchor": "end", fill: "#f2c14e", "font-size": 11 });
+        for (const r of K.pulse) {
+          const px = x(ms(r.at));
+          el("line", { x1: px, x2: px, y1: m.t - 18, y2: H - m.b, stroke: "#ff6b5e", "stroke-dasharray": "2 4", opacity: 0.7 }, s);
+          const lbl = text(s, px, m.t - 22, `❤️ ${r.label}`, { "text-anchor": "middle", "font-size": 11, fill: "#ff6b5e" });
+          bindTip(lbl, `<b>❤️ ${esc(r.label)}</b> ${clock(r.at)}<br>Snittpuls ${Math.round(mean(Object.values(r.values)))}`);
+        }
+        const pts = B.filter((b) => b.avg != null);
+        el("path", { d: pts.map((b, i) => `${i ? "L" : "M"}${x(ms(b.start))},${y(b.avg)}`).join(""), fill: "none", stroke: "rgba(255,255,255,0.35)", "stroke-width": 2, "stroke-linejoin": "round" }, s);
+        for (const b of pts) {
+          const c = el("circle", { cx: x(ms(b.start)), cy: y(b.avg), r: b.home ? 8 : 7, fill: scoreColor(b.avg, 55), stroke: b.home ? "#f2c14e" : "#08130e", "stroke-width": b.home ? 3 : 2, style: "cursor:pointer" }, s);
+          bindTip(c, `<b>${b.nr}. ${esc(b.name)}</b><br>${clock(b.start)} · ${nf(b.abv, 1)} %<br>Snitt <b>${nf(b.avg)}</b> · plass ${b.rank} av ${B.length}${b.home ? "<br>🏡 Heimabrygg" : ""}`);
+          c.addEventListener("click", () => goTo(b.nr));
+        }
+        for (const b of [winner, loser]) text(s, x(ms(b.start)), y(b.avg) + (b === winner ? -14 : 22), b === winner ? "🥇" : "🪣", { "text-anchor": "middle", "font-size": 15 });
+        // Kaos langs botnen
+        const stack = {};
+        for (const i of K.incidents) {
+          const px = x(ms(i.at)), k = Math.round(px / 12);
+          const n = (stack[k] = (stack[k] ?? -1) + 1);
+          const t = text(s, px, H - m.b + 36, ICON[i.type] ?? "•", { "text-anchor": "middle", "font-size": 13, dx: n * 13 });
+          bindTip(t, `${ICON[i.type]} <b>${esc(i.person)}</b> ${VERB[i.type]} · ${clock(i.at)}`);
+        }
+        text(s, m.l, H - 4, "Kaos undervegs (hald over):", { "font-size": 10.5 });
+        const firstHalf = mean(pts.slice(0, Math.ceil(pts.length / 2)).map((b) => b.avg));
+        const secondHalf = mean(pts.slice(Math.ceil(pts.length / 2)).map((b) => b.avg));
+        $("#curveNote").innerHTML = `Første halvdel av kvelden fekk snitt <b>${nf(firstHalf)}</b>, andre halvdel <b>${nf(secondHalf)}</b>.
+          ${secondHalf < firstHalf ? "I år sparte me ikkje det beste til slutt. Eller så var ganen ferdig. 🥴" : "Ølbrillene verka. 🥴"}`;
+      }
+
+      // ----- Tidslinja -----
+      const items = [];
+      for (const b of B) items.push({ t: ms(b.start), kind: "beer", b });
+      for (const r of K.pulse) items.push({ t: ms(r.at), kind: "pulse", r });
+      for (const p of pauses) items.push({ t: ms(p.from) + 1, kind: "pause", p });
+      for (const q of K.quotes.filter((q) => q.nr == null)) items.push({ t: ms(q.at), kind: "quote", q });
+      // Hendingar i ein pause hamnar i pausen, ikkje på ølet før
+      const inPause = (iso) => pauses.find((p) => ms(iso) > ms(p.from) && ms(iso) < ms(p.to));
+      items.push({ t: endMs + 1, kind: "end" });
+      items.sort((a, b) => a.t - b.t);
+
+      const chaosChip = (i) => `<span>${ICON[i.type] ?? "•"} ${esc(i.person)} ${VERB[i.type] ?? i.type} · ${clock(i.at)}</span>`;
+      const beerHtml = (b) => {
+        const vals = P.filter((p) => b.scores[p] != null);
+        const hi = Math.max(...vals.map((p) => b.scores[p])), lo = Math.min(...vals.map((p) => b.scores[p]));
+        const tags = [
+          b.rank === 1 ? `<span class="tag gold">🥇 Årets joleøl</span>` : "",
+          b.rank === 2 ? `<span class="tag gold">🥈 Andreplass</span>` : "",
+          b.rank === 3 ? `<span class="tag gold">🥉 Tredjeplass</span>` : "",
+          b.allTimeRank && b.allTimeRank <= 25 ? `<span class="tag gold">⭐ Nr. ${b.allTimeRank} gjennom alle tider</span>` : "",
+          b.allTimeRank === K.context.allTimeBeers ? `<span class="tag red">💀 Dårlegaste nokon gong</span>` : b.allTimeRank > K.context.allTimeBeers - 5 ? `<span class="tag red">💀 Nr. ${K.context.allTimeBeers - b.allTimeRank + 1} frå botnen nokon gong</span>` : "",
+          b.rank === B.length && b.allTimeRank !== K.context.allTimeBeers ? `<span class="tag red">🪣 Botnen</span>` : "",
+          b.home ? `<span class="tag gold">🏡 Heimabrygg</span>` : "",
+          K.awards.find((a) => a.icon === "💰")?.nrs?.includes(b.nr) ? `<span class="tag mint">💰 Mest for pengane</span>` : "",
+          b.sd >= 0.8 ? `<span class="tag red">🔥 Splitta bordet (±${nf(b.sd)})</span>` : "",
+          b.sd != null && b.sd <= 0.2 && vals.length > 3 ? `<span class="tag mint">🤝 Samstemt (±${nf(b.sd)})</span>` : "",
+          !b.home && !b.breweryRecord ? `<span class="tag">✨ Nytt bryggeri for oss</span>` : "",
+        ].join("");
+        const scores = P.map((p) => b.scores[p] == null
+          ? `<span class="sp na"><i>${esc(p)}</i>n/a</span>`
+          : `<span class="sp" style="background:${scoreColor(b.scores[p])}${b.scores[p] === hi && hi !== lo ? ";outline:2px solid #ffdf8a" : ""}" title="${esc(p)}: ${nf(b.scores[p])}"><i>${esc(p)}</i>${nf(b.scores[p])}</span>`).join("");
+        const quotes = K.quotes.filter((q) => q.nr === b.nr && !inPause(q.at));
+        const chaos = K.incidents.filter((i) => i.nr === b.nr && !inPause(i.at));
+        let prev = "";
+        if (b.prev.length) {
+          const last = b.prev.at(-1);
+          const diff = b.avg - last.avg;
+          prev = `<div class="prev">🔁 Smakt før: ${b.prev.map((p) => `${p.y} <b>${nf(p.avg)}</b>`).join(" · ")}
+            <span class="${diff >= 0 ? "up" : "down"}">→ ${diff >= 0 ? "▲" : "▼"} ${nf(Math.abs(diff))} sidan ${last.y}</span></div>`;
+        } else if (b.breweryRecord) {
+          prev = `<div class="prev">🍻 ${esc(b.brewery)} hadde snitt <b>${nf(b.breweryRecord.avg)}</b> hos oss før i år (${b.breweryRecord.n} øl).</div>`;
+        }
+        const onTable = b.end ? Math.round((ms(b.end) - ms(b.start)) / 60000) : null;
+        const meta = [b.producer, b.style, b.abv != null ? `${nf(b.abv, 1)} %` : null, b.country].filter(Boolean).map(esc).join(" · ");
+        return `<article class="card beer" id="nr-${b.nr}">
+          <div class="pic"><span class="nr">#${b.nr}</span>${b.image ? `<img src="${base}${esc(b.image)}" alt="${esc(b.name)}" loading="lazy"${b.photo ? ' class="photo"' : ""}>` : "🍺"}</div>
+          <div class="body">
+            <div class="top">
+              <div><h3>${esc(b.name)}</h3><div class="meta">${meta}</div></div>
+              <div class="score"><b style="color:${scoreColor(b.avg, 62)}">${nf(b.avg)}</b><span>plass ${b.rank} av ${B.length}</span></div>
+            </div>
+            ${tags.trim() ? `<div class="tags">${tags}</div>` : ""}
+            <div class="scores">${scores}</div>
+            ${quotes.length ? `<ul class="says">${quotes.map((q) => `<li>«${esc(q.text.replace(/[.]$/, ""))}»<small>${q.person ? esc(q.person) + " · " : ""}${clock(q.at)}</small></li>`).join("")}</ul>` : ""}
+            ${chaos.length ? `<div class="chaos">${chaos.map(chaosChip).join("")}</div>` : ""}
+            ${prev}
+            ${b.desc || onTable != null ? `<details><summary>Meir om ølet${onTable != null ? ` · ${onTable} min frå glas til karakter` : ""}</summary>${b.desc ? `<p>${esc(b.desc)}</p>` : ""}${b.url ? `<p><a href="${esc(b.url)}" target="_blank" rel="noopener">${b.url.includes("untappd") ? "Untappd" : "Vinmonopolet"} ↗</a></p>` : ""}</details>` : ""}
+          </div>
+        </article>`;
+      };
+
+      const itemHtml = (it) => {
+        if (it.kind === "beer") return `<div class="tl-item" data-kind="beer"><div class="tl-time">${clock(it.b.start)}</div>${beerHtml(it.b)}</div>`;
+        if (it.kind === "pulse") {
+          const r = it.r, vals = Object.entries(r.values).sort((a, b) => b[1] - a[1]);
+          const max = vals[0][1];
+          const first = K.pulse[0];
+          const html = vals.map(([p, v]) => {
+            const d = r !== first && first.values[p] != null ? v - first.values[p] : null;
+            return `<span class="pill${v === max ? " max" : ""}">${esc(p)} <b>${v}</b>${d != null ? ` <small class="${d > 0 ? "down" : "up"}">${d > 0 ? "+" : ""}${d}</small>` : ""}</span>`;
+          }).join("");
+          return `<div class="tl-item minor" data-kind="pulse"><div class="tl-time">${clock(r.at)}</div><div class="tl-note pulse">❤️ <b>Pulsmåling: ${esc(r.label)}</b> · snitt ${Math.round(mean(vals.map((v) => v[1])))} slag/min${r !== first ? " (endring frå start i parentes)" : ""}<div class="pills">${html}</div></div></div>`;
+        }
+        if (it.kind === "pause") {
+          const p = it.p;
+          const chaos = K.incidents.filter((i) => inPause(i.at) === p);
+          const quotes = K.quotes.filter((q) => inPause(q.at) === p);
+          return `<div class="tl-item minor" data-kind="pause"><div class="tl-time">${clock(p.from)}</div><div class="tl-note">⏸️ <b>Pause i ${p.min} minutt</b> før neste øl kom på bordet klokka ${clock(p.to)}.
+            ${chaos.filter((i) => i.type === "toilet").length >= 3 ? ` Køen til do var lang: ${chaos.filter((i) => i.type === "toilet").length} dobesøk.` : ""}
+            ${quotes.length ? `<ul class="says" style="margin-top:.5rem">${quotes.map((q) => `<li>«${esc(q.text)}»<small>${q.person ? esc(q.person) : ""}</small></li>`).join("")}</ul>` : ""}
+            ${chaos.length ? `<div class="chaos" style="margin-top:.5rem">${chaos.map(chaosChip).join("")}</div>` : ""}</div></div>`;
+        }
+        if (it.kind === "quote") return `<div class="tl-item minor" data-kind="quote"><div class="tl-time">${clock(it.q.at)}</div><div class="tl-note"><ul class="says"><li>«${esc(it.q.text)}»<small>${esc(it.q.person ?? "")}</small></li></ul></div></div>`;
+        if (it.kind === "end") return `<div class="tl-item" data-kind="end"><div class="tl-time">${clock(new Date(endMs).toISOString())}</div><div class="tl-note">🏁 <b>Kvelden er over.</b> ${B.length} øl, ${allScores.length} karakterar og ${K.incidents.length} loggførte hendingar seinare. Kåringane rulla over storskjermen, og ${esc(winner.name)} kunne kallast årets joleøl ${K.year}.</div></div>`;
+        return "";
+      };
+      const startNote = `<div class="tl-item minor"><div class="tl-time">${clock(first.start)}</div><div class="tl-note">🕯️ <b>Kvelden startar.</b> ${listNames(P.map(esc))} er samla${K.newcomers.length ? `, og ${listNames(K.newcomers.map(esc))} er med for første gong` : ""}. ${B.length} øl står klare.</div></div>`;
+      $("#timeline").innerHTML = startNote + items.map(itemHtml).join("");
+
+      // Filter: alt / berre øl
+      const ctl = $("#tlControls");
+      [["Heile kvelden", null], ["Berre øla", "beer"], ["Med sitat", "quote"]].forEach(([label, k], i) => {
+        const c = document.createElement("button");
+        c.className = "chip" + (i === 0 ? " on" : "");
+        c.textContent = label;
+        c.onclick = () => {
+          ctl.querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === c));
+          document.querySelectorAll("#timeline .tl-item").forEach((n) => {
+            let show = true;
+            if (k === "beer") show = n.dataset.kind === "beer";
+            if (k === "quote") show = !!n.querySelector(".says");
+            n.style.display = show ? "" : "none";
+          });
+        };
+        ctl.appendChild(c);
+      });
+      function goTo(nr) {
+        const n = document.getElementById(`nr-${nr}`);
+        if (!n) return;
+        n.closest(".tl-item").style.display = "";
+        n.scrollIntoView({ behavior: "smooth", block: "center" });
+        n.classList.add("hl");
+        setTimeout(() => n.classList.remove("hl"), 2200);
+      }
+
+      // ----- Karakterkartet -----
+      {
+        const cell = 30, m = { l: 96, t: 30, r: 60, b: 58 };
+        const W = m.l + B.length * cell + m.r, H = m.t + P.length * cell + m.b;
+        const s = svg($("#chartHeat"), W, H);
+        B.forEach((b, j) => {
+          const t = text(s, m.l + j * cell + cell / 2, m.t - 10, b.nr, { "text-anchor": "middle", "font-size": 11, fill: b.home ? "#f2c14e" : null, style: "cursor:pointer" });
+          bindTip(t, `<b>${b.nr}. ${esc(b.name)}</b><br>Snitt ${nf(b.avg)}`);
+          t.addEventListener("click", () => goTo(b.nr));
+          const r = el("rect", { x: m.l + j * cell + 2, y: m.t + P.length * cell + 6, width: cell - 4, height: cell - 6, rx: 5, fill: scoreColor(b.avg, 40) }, s);
+          text(s, m.l + j * cell + cell / 2, m.t + P.length * cell + 6 + (cell - 6) / 2 + 4, nf(b.avg, 1), { "text-anchor": "middle", "font-size": 9.5, fill: "#fff", "pointer-events": "none" });
+          bindTip(r, `<b>${b.nr}. ${esc(b.name)}</b><br>Snitt ${nf(b.avg)}`);
+        });
+        text(s, m.l - 10, m.t + P.length * cell + 6 + (cell - 6) / 2 + 4, "Snitt", { "text-anchor": "end", class: "lbl", "font-size": 12, "font-weight": 700 });
+        P.forEach((p, i) => {
+          const cy = m.t + i * cell;
+          text(s, m.l - 10, cy + cell / 2 + 4, p, { "text-anchor": "end", class: "lbl", "font-size": 12.5 });
+          const mine = [];
+          B.forEach((b, j) => {
+            const v = b.scores[p];
+            const r = el("rect", { x: m.l + j * cell + 2, y: cy + 2, width: cell - 4, height: cell - 4, rx: 5, fill: v == null ? "rgba(255,255,255,0.05)" : scoreColor(v, 44) }, s);
+            if (v != null) mine.push(v);
+            bindTip(r, `<b>${esc(p)}</b> → ${b.nr}. ${esc(b.name)}<br>${v == null ? "n/a" : `Gav <b>${nf(v)}</b> (bordet: ${nf(b.avg)})`}`);
+            r.addEventListener("click", () => goTo(b.nr));
+          });
+          text(s, m.l + B.length * cell + 10, cy + cell / 2 + 4, nf(mean(mine)), { "font-size": 12, fill: "#f2c14e", "font-weight": 700 });
+        });
+        text(s, m.l + B.length * cell + 10, m.t - 10, "snitt", { "font-size": 10.5 });
+        // legende
+        const lg = el("g", {}, s), lx = m.l, ly = H - 12;
+        text(lg, lx, ly + 4, "0", { "font-size": 10 });
+        for (let v = 0; v <= 5; v += 0.25) el("rect", { x: lx + 12 + v * 24, y: ly - 6, width: 6.5, height: 12, fill: scoreColor(v, 44) }, lg);
+        text(lg, lx + 12 + 5 * 24 + 12, ly + 4, "5", { "font-size": 10 });
+      }
+
+      // ----- Dommarane -----
+      {
+        const stats = P.map((p) => {
+          const given = B.filter((b) => b.scores[p] != null);
+          const vals = given.map((b) => b.scores[p]);
+          const avg = mean(vals);
+          const dev = mean(given.map((b) => Math.abs(b.scores[p] - b.avg)));
+          const sorted = [...given].sort((a, b) => b.scores[p] - a.scores[p] || b.avg - a.avg);
+          const top = sorted[0], bot = sorted.at(-1);
+          const loved = [...given].sort((a, b) => (b.scores[p] - b.avg) - (a.scores[p] - a.avg))[0];
+          const chaos = K.incidents.filter((i) => i.person === p);
+          const pulse = K.pulse.map((r) => r.values[p]).filter((v) => v != null);
+          return { p, n: vals.length, avg, dev, top, bot, loved, chaos, pulse, before: K.before[p] };
+        }).sort((a, b) => b.avg - a.avg);
+        $("#judges").innerHTML = stats.map((s) => {
+          const diff = s.before ? s.avg - s.before.mean : null;
+          const ch = Object.entries(s.chaos.reduce((m, i) => ((m[i.type] = (m[i.type] ?? 0) + 1), m), {})).map(([k, n]) => `${ICON[k]}${n > 1 ? `×${n}` : ""}`).join(" ");
+          return `<div class="card judge">
+            <h3><span>${esc(s.p)}${K.newcomers.includes(s.p) ? '<span class="new">debut</span>' : ""}</span><small>${nf(s.avg)}</small></h3>
+            <p>${s.n} karakterar${diff != null ? ` · <span class="${diff >= 0 ? "up" : "down"}">${diff >= 0 ? "+" : "−"}${nf(Math.abs(diff))}</span> mot snittet sitt frå før (${nf(s.before.mean)})` : ""}</p>
+            <p>❤️ Favoritt: <b>${esc(s.top.name)}</b> (${nf(s.top.scores[s.p])})</p>
+            <p>💀 Verst: <b>${esc(s.bot.name)}</b> (${nf(s.bot.scores[s.p])})</p>
+            <p>🦄 Mest uenig med bordet om <b>${esc(s.loved.name)}</b>: gav ${nf(s.loved.scores[s.p])}, bordet ${nf(s.loved.avg)}</p>
+            <p>📏 Snittavvik frå bordet: <b>±${nf(s.dev)}</b></p>
+            ${s.pulse.length ? `<p>💓 Puls: <b>${s.pulse.join(" → ")}</b></p>` : ""}
+            ${ch ? `<p>🧻 Kaos: ${ch}</p>` : ""}
+          </div>`;
+        }).join("");
+      }
+
+      // ----- Puls -----
+      if (K.pulse.length >= 2) {
+        const R = K.pulse, W = 900, H = 380, m = { l: 50, r: 150, t: 30, b: 40 };
+        const s = svg($("#chartPulse"), W, H);
+        const all = R.flatMap((r) => Object.values(r.values));
+        const lo = Math.floor((Math.min(...all) - 5) / 10) * 10, hi = Math.ceil((Math.max(...all) + 5) / 10) * 10;
+        const x = scale(0, R.length - 1, m.l + 20, W - m.r), y = scale(lo, hi, H - m.b, m.t);
+        const g = el("g", { class: "grid" }, s);
+        for (let v = lo; v <= hi; v += 10) {
+          el("line", { x1: m.l, x2: W - m.r + 10, y1: y(v), y2: y(v) }, g);
+          text(s, m.l - 8, y(v) + 4, v, { "text-anchor": "end" });
+        }
+        R.forEach((r, i) => text(s, x(i), H - m.b + 22, `${r.label} ${clock(r.at)}`, { "text-anchor": "middle", class: "lbl" }));
+        const ends = [];
+        for (const p of P) {
+          const pts = R.map((r, i) => [i, r.values[p]]).filter(([, v]) => v != null);
+          if (pts.length < 2) continue;
+          const c = personColor[p];
+          el("path", { d: pts.map(([i, v], k) => `${k ? "L" : "M"}${x(i)},${y(v)}`).join(""), fill: "none", stroke: c, "stroke-width": 2.5, opacity: 0.85 }, s);
+          for (const [i, v] of pts) {
+            const d = el("circle", { cx: x(i), cy: y(v), r: 5, fill: c, stroke: "#08130e", "stroke-width": 2 }, s);
+            bindTip(d, `<b>${esc(p)}</b><br>${esc(R[i].label)}: ${v} slag/min`);
+          }
+          const [li, lv] = pts.at(-1);
+          ends.push({ p, y: y(lv), v: lv, start: pts[0][1], c });
+        }
+        // unngå overlappande namn
+        ends.sort((a, b) => a.y - b.y);
+        for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+        for (const e of ends) {
+          const d = e.v - e.start;
+          text(s, W - m.r + 14, e.y + 4, `${e.p} ${e.v} (${d > 0 ? "+" : ""}${d})`, { fill: e.c, "font-size": 12 });
+        }
+        const changes = ends.map((e) => ({ ...e, pct: ((e.v - e.start) / e.start) * 100 })).sort((a, b) => b.pct - a.pct);
+        const avgStart = mean(Object.values(R[0].values)), avgEnd = mean(Object.values(R.at(-1).values));
+        $("#pulseText").innerHTML = `${R.length} målingar i løpet av kvelden. Snittpulsen gjekk frå <b>${Math.round(avgStart)}</b> til <b>${Math.round(avgEnd)}</b>.
+          ${esc(changes[0].p)} fekk størst auke (${changes[0].pct > 0 ? "+" : ""}${nf(changes[0].pct, 0)} %), medan ${esc(changes.at(-1).p)} roa seg mest (${nf(changes.at(-1).pct, 0)} %).`;
+      } else $("#puls").remove();
+
+      if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView(), 50);
+    }
+  })();
+  </script>
+</body>
+</html>

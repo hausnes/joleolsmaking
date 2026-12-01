@@ -58,6 +58,9 @@
     .beer a.more { font-size: 0.8rem; color: var(--faint); }
     .secret { text-align: center; color: var(--muted); font-style: italic; margin: 1rem auto 0; max-width: 40rem; }
     .back { display: inline-block; margin-top: 1rem; }
+    .result { position: absolute; bottom: 0.7rem; left: 0.7rem; z-index: 1; display: flex; gap: .35rem; align-items: center; }
+    .result b { font: 900 1.25rem Fraunces, serif; color: #fff; border-radius: 10px; padding: .1rem .55rem; }
+    .result span { font: 600 .75rem Inter; color: #fff; background: rgba(0,0,0,.55); border-radius: 99px; padding: .15rem .55rem; }
   </style>
 </head>
 <body>
@@ -66,7 +69,7 @@
 
   <header class="hero">
     <p class="kicker" id="kicker">Joleølsmakinga</p>
-    <h1>Kva kjem til helga?</h1>
+    <h1 id="h1">Kva kjem til helga?</h1>
     <p class="lede" id="lede"></p>
     <div class="stats" id="stats"></div>
   </header>
@@ -86,11 +89,12 @@
     <section style="padding-top:3rem">
       <div class="sec-head">
         <h2>Øla</h2>
-        <p>Sortert etter styrke. Rekkjefølgja på sjølve kvelden er framleis hemmeleg. 🤫</p>
+        <p id="cardsText">Sortert etter styrke. Rekkjefølgja på sjølve kvelden er framleis hemmeleg. 🤫</p>
       </div>
       <div class="chips" id="chips"></div>
       <div class="cards" id="cards"></div>
-      <p class="secret">Kva for eitt tek gullet? Kva for eitt hamnar i bøtta? Det avgjer de til helga. 🎄</p>
+      <div class="chips" id="sortChips" hidden></div>
+      <p class="secret" id="secret">Kva for eitt tek gullet? Kva for eitt hamnar i bøtta? Det avgjer de til helga. 🎄</p>
     </section>
   </main>
 
@@ -135,9 +139,28 @@
       const again = beers.filter((b) => b.history.length);
       const home = beers.filter((b) => b.home);
       document.title = `Lineupen ${L.year}`;
-      $("#kicker").textContent = `Joleølsmakinga ${L.year} · kapittel ${L.year - 2012}`;
+      $("#kicker").textContent = `Joleølsmakinga ${L.year} · kapittel ${L.year - 2012}${L.done ? " · fasiten" : ""}`;
       $("#lede").innerHTML = `${beers.length} juleøl, ${L.participants.length} smakarar og éin lang kveld.
         Frå ${esc(lightest.name)} på ${nf(lightest.abv)} % til ${esc(strongest.name)} på heile ${nf(strongest.abv)} %.`;
+      let sortBy = "abv";
+      if (L.done) {
+        const win = beers.find((b) => b.result?.rank === 1);
+        $("#h1").textContent = "Kva stod på bordet?";
+        $("#lede").innerHTML = `${beers.length} juleøl og ${L.participants.length} smakarar. Frå ${esc(lightest.name)} på ${nf(lightest.abv)} % til ${esc(strongest.name)} på ${nf(strongest.abv)} %.
+          ${win ? `Vinnaren vart <b>${esc(win.name)}</b> med ${nf(win.result.avg, 2)}.` : ""}`;
+        $("#cardsText").innerHTML = `Kvelden er over, så no står fasiten på kvart øl: nummer i rekkjefølgja, snitt og plassering. <a href="kveld.html">Sjå heile kvelden →</a>`;
+        $("#secret").innerHTML = `<a href="kveld.html"><b>📖 Les kveldsrapporten med tidslinje, sitat og kåringar →</b></a>`;
+        const sc = $("#sortChips");
+        sc.hidden = false;
+        [["Etter styrke", "abv"], ["Etter plassering", "rank"], ["Etter rekkjefølgje", "nr"]].forEach(([label, k]) => {
+          const c = document.createElement("button");
+          c.className = "chip" + (k === sortBy ? " on" : "");
+          c.textContent = label;
+          c.onclick = () => { sortBy = k; sc.querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === c)); draw(); };
+          sc.appendChild(c);
+        });
+        $("#chips").after(sc);
+      }
 
       const avgAbv = abvs.reduce((a, b) => a + b, 0) / abvs.length;
       const ml = beers.reduce((a, b) => a + (b.volumeCl ?? 0), 0);
@@ -194,7 +217,8 @@
 
       const meter = (label, v) => v == null ? "" : `<span>${label}</span><span class="meter"><i style="width:${(v / 12) * 100}%"></i></span>`;
       function draw() {
-        $("#cards").innerHTML = beers.filter((b) => !filter || styleOf(b) === filter).map((b) => {
+        const order = sortBy === "abv" ? beers : [...beers].sort((a, b) => (a.result?.[sortBy] ?? 99) - (b.result?.[sortBy] ?? 99));
+        $("#cards").innerHTML = order.filter((b) => !filter || styleOf(b) === filter).map((b) => {
           const ch = b.characteristics ?? {};
           const tags = [
             `<span class="tag style">${esc(b.style ?? "")}</span>`,
@@ -202,7 +226,10 @@
             b.history.length ? `<span class="tag again">🔁 Smakt før</span>` : "",
             !b.home && !b.breweryRecord ? `<span class="tag new">✨ Nytt bryggeri for oss</span>` : "",
           ].join("");
-          const hist = b.history.length
+          const r = b.result;
+          const hist = r
+            ? `🏁 I år: <b>${nf(r.avg, 2)}</b>, plass ${r.rank} av ${beers.length}.${b.history.length ? ` Før: ${b.history.map((h) => `${h.y} <b>${nf(h.avg, 2)}</b>`).join(", ")}.` : ""}`
+            : b.history.length
             ? `🔁 Sist: ${b.history.map((h) => `${h.y} fekk <b>${nf(h.avg, 2)}</b>`).join(", ")}. Får det betre karakter i år?`
             : b.breweryRecord
               ? `🍻 ${esc(b.brewery)} har snitt <b>${nf(b.breweryRecord.avg, 2)}</b> hos oss (${b.breweryRecord.n} øl).`
@@ -212,7 +239,8 @@
           const photo = b.photo;
           return `<article class="card beer" id="b-${b.id}">
             <div class="pic">${b.image ? `<img src="${b.image}" alt="${esc(b.name)}" loading="lazy"${photo ? ' class="photo"' : ""}>` : "🍺"}
-              <span class="abv">${nf(b.abv)} %</span>${b.volumeCl ? `<span class="num">${b.volumeCl} cl</span>` : ""}</div>
+              <span class="abv">${nf(b.abv)} %</span>${r ? `<span class="num">#${r.nr} · ${r.time}</span>` : b.volumeCl ? `<span class="num">${b.volumeCl} cl</span>` : ""}
+              ${r ? `<a class="result" href="kveld.html#nr-${r.nr}" style="text-decoration:none"><b style="background:hsl(${Math.max(0, Math.min(1, (r.avg - 1.5) / 3.25)) * 125},68%,38%)">${nf(r.avg, 2)}</b><span>${r.rank === 1 ? "🥇" : r.rank === 2 ? "🥈" : r.rank === 3 ? "🥉" : r.rank === beers.length ? "🪣" : ""} plass ${r.rank}</span></a>` : ""}</div>
             <div class="body">
               <h3>${esc(b.name)}</h3>
               <div class="who">${esc(where)}</div>

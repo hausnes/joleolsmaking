@@ -7,6 +7,7 @@
     "start": "node server.mjs",
     "hent-ol": "node scripts/vinmonopolet.mjs lineup",
     "side": "node scripts/build_site.mjs",
+    "avslutt": "node scripts/import_events.mjs",
     "nullstill": "node -e \"require('fs').rmSync('data/events',{recursive:true,force:true});console.log('Testdata sletta – data/events er borte')\""
   },
   "engines": {

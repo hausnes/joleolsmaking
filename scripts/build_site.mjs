@@ -6,9 +6,10 @@
  *
  * Sida i docs/ les berre data.json, så ho fungerer sjølv om Pages publiserer frå /docs.
  */
-import { readFile, writeFile, mkdir, copyFile, rm } from "node:fs/promises";
+import { readFile, writeFile, mkdir, copyFile, rm, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import * as Stats from "../app/js/stats.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = async (p) => JSON.parse(await readFile(path.join(ROOT, p), "utf8"));
@@ -66,6 +67,10 @@ const BREWERIES = [
   [/^st\.? bernad?r?us/i, "St. Bernardus"],
   [/^mikkeller/i, "Mikkeller"],
   [/^santa clausthaler/i, "Clausthaler"],
+  [/^la chouffe/i, "La Chouffe"],
+  [/^røros/i, "Røros"],
+  [/^raa brewing/i, "Raa Brewing"],
+  [/^pomona/i, "Pomona Island"],
 ];
 const breweryOf = (b) => {
   for (const [re, name] of BREWERIES) if (re.test(b.name)) return name;
@@ -205,7 +210,8 @@ const personStats = people.map((p) => {
   }
   const ev = {};
   for (const [k, byYear] of Object.entries(events))
-    ev[k] = Object.values(byYear).reduce((a, m) => a + (m[p.name] ?? 0), 0);
+    if (k === "pulse") ev.pulse = Object.fromEntries(Object.entries(byYear).filter(([, m]) => m[p.name]).map(([y, m]) => [y, m[p.name]]));
+    else ev[k] = Object.values(byYear).reduce((a, m) => a + (m[p.name] ?? 0), 0);
   const home = mine.filter((b) => b.home).map((b) => b.scores[p.name]);
   return {
     name: p.name,
@@ -290,6 +296,10 @@ const QUOTES = [
   [2024, 16, "Pølsa sprakk."],
   [2025, 7, "God heimabrygg, dårleg jolabrygg."],
   [2025, 11, "Mamma har aldri hatt mykje sukker i saftene sine.", "Rannveig"],
+  [2026, 5, "Trur aldri eg har frose mindre i Granvin.", "Stian"],
+  [2026, 7, "Ikkje kjøp dei i Arna!", "Stian"],
+  [2026, 10, "Mmmm. Det luktar mykje lukt.", "Rannveig"],
+  [2026, 26, "Er det nokon som har lyst til å bytte halebein med meg?", "Rannveig"],
 ];
 const quotes = QUOTES.map(([y, order, text, who]) => ({
   y,
@@ -311,6 +321,29 @@ const tokens = (s) =>
       .filter((t) => t && !STOP.has(t) && !/^\d+$/.test(t))
   );
 const sameSet = (a, b) => a.size > 0 && a.size === b.size && [...a].every((t) => b.has(t));
+
+/** Har me smakt dette før? Same bryggeri og same ølnamn (utan årstal), eller treff i historyNames. */
+function previousOf({ name, producer, historyNames }, year) {
+  const brewery = breweryOf({ name, brewery: producer });
+  const nameTok = tokens(name);
+  for (const t of tokens(brewery)) nameTok.delete(t);
+  for (const t of tokens(producer)) nameTok.delete(t);
+  const prev = beers.filter((b) => {
+    if (b.y >= year) return false;
+    const part = b.name?.split(" – ")[1]?.toLowerCase(); // tom del ville ha treft alle øl frå bryggeriet
+    if (part && historyNames?.some((h) => h.toLowerCase().includes(part) && b.brewery === brewery)) return true;
+    if (b.brewery !== brewery) return false;
+    const bt = tokens(b.name.includes(" – ") ? b.name.split(" – ")[1] : b.name);
+    for (const t of tokens(brewery)) bt.delete(t);
+    return sameSet(bt, nameTok);
+  });
+  const fromBrewery = beers.filter((b) => b.y < year && b.brewery === brewery);
+  return {
+    brewery,
+    history: prev.map((b) => ({ y: b.y, avg: b.avg, name: b.name })),
+    breweryRecord: fromBrewery.length ? { n: fromBrewery.length, avg: r3(mean(fromBrewery.map((b) => b.avg))) } : null,
+  };
+}
 
 async function buildLineup(year) {
   const l = await read(`data/lineup/${year}.json`);
@@ -359,41 +392,182 @@ async function buildLineup(year) {
       await copyFile(path.join(ROOT, "data", it.image), path.join(imgDir, file));
       it.image = `lineup-img/${file}`;
     }
-    // Har me smakt dette før? Same bryggeri og same ølnamn (utan årstal).
-    const brewery = breweryOf({ name: it.name, brewery: it.producer });
-    const nameTok = tokens(it.name);
-    for (const t of tokens(brewery)) nameTok.delete(t);
-    for (const t of tokens(it.producer)) nameTok.delete(t);
-    const prev = beers.filter((b) => {
-      const part = b.name?.split(" – ")[1]?.toLowerCase(); // tom del ville ha treft alle øl frå bryggeriet
-      if (part && entry.historyNames?.some((h) => h.toLowerCase().includes(part) && b.brewery === brewery)) return true;
-      if (b.brewery !== brewery) return false;
-      const bt = tokens(b.name.includes(" – ") ? b.name.split(" – ")[1] : b.name);
-      for (const t of tokens(brewery)) bt.delete(t);
-      return sameSet(bt, nameTok);
-    });
-    it.history = prev.map((b) => ({ y: b.y, avg: b.avg, name: b.name }));
-    const fromBrewery = beers.filter((b) => b.brewery === brewery);
-    it.brewery = brewery;
-    it.breweryRecord = fromBrewery.length ? { n: fromBrewery.length, avg: r3(mean(fromBrewery.map((b) => b.avg))) } : null;
+    Object.assign(it, previousOf({ name: it.name, producer: it.producer, historyNames: entry.historyNames }, year));
     items.push(it);
   }
-  return { year: l.year, participants: l.participants, beers: items };
+  // Er kvelden gjennomført? Då får kvart øl resultatet sitt.
+  const ev = await readEvents(year);
+  if (ev) {
+    const order = tastingOrder(ev);
+    const ranked = [...order].filter((b) => b.avg != null).sort((a, b) => b.avg - a.avg);
+    for (const [i, it] of items.entries()) {
+      const entry = l.beers[i];
+      const e = order.find((b) => (entry.vinmonopoletId ? b.vinmonopoletId === entry.vinmonopoletId : b.name === entry.name));
+      if (e) it.result = { nr: e.nr, time: localTime(e.startedAt), avg: r3(e.avg), rank: ranked.indexOf(e) + 1 };
+    }
+  }
+  return { year: l.year, participants: ev?.participants ?? l.participants, done: !!ev, beers: items };
+}
+
+// ---------- Kveldsrapport (eiga side: docs/kveld.html) ----------
+const localTime = (iso) =>
+  new Date(iso).toLocaleTimeString("nb-NO", { timeZone: "Europe/Oslo", hour: "2-digit", minute: "2-digit" });
+
+async function readEvents(year) {
+  try {
+    return await read(`data/events/${year}.json`);
+  } catch (e) {
+    if (e.code === "ENOENT") return null;
+    throw e;
+  }
+}
+
+/** Ferdige øl i rekkjefølgja dei vart sjekka inn, med nummer og snitt. */
+function tastingOrder(ev) {
+  return ev.beers
+    .filter((b) => b.startedAt && b.status === "done")
+    .sort((a, b) => Date.parse(a.startedAt) - Date.parse(b.startedAt))
+    .map((b, i) => ({ ...b, nr: i + 1, avg: Stats.beerAverage(b) }));
+}
+
+// Sitat frå registreringa som ikkje passar på ei offentleg side (blir ikkje med i kveldsrapporten)
+const HIDDEN_QUOTES = new Set(["Ska noko te å gjera eit overgrep då."]);
+// Sitat som blir med, men i sensurert form
+const CENSORED_QUOTES = { "Glitterfitta.": "Glitterf***a." };
+
+const asciiFile = (s) => s.toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "o").replace(/å/g, "a").replace(/[^a-z0-9.]+/g, "-");
+
+async function buildEvening(year) {
+  const ev = await readEvents(year);
+  if (!ev) return null;
+  const dir = path.join(ROOT, "docs", "kveld", String(year));
+  await rm(dir, { recursive: true, force: true });
+  await mkdir(path.join(dir, "img"), { recursive: true });
+
+  const order = tastingOrder(ev);
+  const byId = Object.fromEntries(order.map((b) => [b.id, b]));
+  const ranked = order.filter((b) => b.avg != null).sort((a, b) => b.avg - a.avg);
+  const allTime = beers.filter((b) => b.avg != null).sort((a, b) => b.avg - a.avg);
+  const histYear = beers.filter((b) => b.y === year);
+
+  const list = [];
+  for (const b of order) {
+    let image = null;
+    if (b.image) {
+      const file = asciiFile(path.basename(b.image).replace(".own.", "."));
+      await copyFile(path.join(ROOT, "data", b.image), path.join(dir, "img", file));
+      image = `img/${file}`;
+    }
+    const hist = histYear.find((h) => h.order === b.nr);
+    const { brewery, history: prev, breweryRecord } = previousOf({ name: b.name, producer: b.brewery, historyNames: b.historyNames }, year);
+    const vals = Stats.givenScores(b).map(([, v]) => v);
+    list.push({
+      nr: b.nr,
+      id: b.id,
+      name: b.name,
+      producer: b.brewery,
+      brewery,
+      style: b.style ?? null,
+      abv: b.abv ?? null,
+      volumeCl: b.volumeCl ?? null,
+      litrePrice: b.litrePrice ?? null,
+      country: b.country ?? null,
+      home: b.source === "heimebrygg",
+      source: b.source ?? null,
+      desc: b.description ?? ([b.smell, b.taste].filter(Boolean).join(" ") || null),
+      url: b.untappdUrl ?? b.url ?? null,
+      image,
+      photo: !!b.image && (b.source !== "pol" || b.image.includes(".own.")),
+      start: b.startedAt,
+      end: b.revealedAt ?? null,
+      scores: Object.fromEntries(ev.participants.map((p) => [p, typeof b.scores?.[p] === "number" ? b.scores[p] : null])),
+      avg: r3(b.avg),
+      sd: r3(sd(vals)),
+      rank: ranked.indexOf(b) + 1,
+      allTimeRank: hist ? allTime.indexOf(hist) + 1 : null,
+      prev: prev.map(({ y, avg }) => ({ y, avg })),
+      breweryRecord,
+    });
+  }
+
+  const photoDir = path.join(ROOT, "data", "photos");
+  const photos = (await readdir(photoDir).catch(() => []))
+    .filter((f) => f.startsWith(`${year}-`) && /\.(jpe?g|png|webp)$/i.test(f))
+    .sort();
+  for (const f of photos) await copyFile(path.join(photoDir, f), path.join(dir, f));
+
+  const state = { ...ev, beers: ev.beers };
+  const awards = Stats.awards(state).map(({ beers: bs, ...a }) => ({
+    ...a,
+    nrs: bs?.map((x) => byId[x.id]?.nr).filter(Boolean),
+  }));
+  const yr = yearRows.find((r) => r.year === year);
+  const yearsByAvg = [...yearRows].sort((a, b) => b.avg - a.avg);
+
+  // Tidlegare snitt per person (alle år før), for samanlikning
+  const before = Object.fromEntries(
+    ev.participants.map((p) => {
+      const v = beers.filter((b) => b.y < year && b.scores[canon(p)] != null).map((b) => b.scores[canon(p)]);
+      return [p, v.length ? { mean: r3(mean(v)), n: v.length } : null];
+    })
+  );
+
+  return {
+    year,
+    chapter: years.indexOf(year) + 1,
+    date: new Date(order[0]?.startedAt ?? ev.updatedAt).toLocaleDateString("sv-SE", { timeZone: "Europe/Oslo" }),
+    participants: ev.participants,
+    newcomers: ev.participants.filter((p) => !people.find((q) => q.name === canon(p))?.years.some((y) => y < year)),
+    photos,
+    beers: list,
+    incidents: ev.incidents
+      .filter((i) => i.person)
+      .map((i) => ({ type: i.type, person: i.person, at: i.at, nr: byId[i.beerId]?.nr ?? null }))
+      .sort((a, b) => Date.parse(a.at) - Date.parse(b.at)),
+    quotes: ev.quotes
+      .filter((q) => !HIDDEN_QUOTES.has(q.text.trim()))
+      .map((q) => ({ text: CENSORED_QUOTES[q.text.trim()] ?? q.text, person: q.person, at: q.at, nr: byId[q.beerId]?.nr ?? null }))
+      .sort((a, b) => Date.parse(a.at) - Date.parse(b.at)),
+    pulse: Stats.pulseRounds(ev).map((r) => ({ label: r.label, at: r.at, values: r.values })),
+    awards,
+    before,
+    context: {
+      yearRank: yearsByAvg.findIndex((r) => r.year === year) + 1,
+      nYears: yearRows.length,
+      avg: yr?.avg ?? null,
+      allTimeBeers: allTime.length,
+      prevYear: yearRows.find((r) => r.year === year - 1) ?? null,
+    },
+  };
 }
 
 await mkdir(path.join(ROOT, "docs"), { recursive: true });
+
+// Lineupen: neste års lineup om han finst (teaser), elles den siste (med resultat).
+const lineupYears = (await readdir(path.join(ROOT, "data", "lineup")))
+  .map((f) => Number(f.replace(/\.json$/, "")))
+  .filter(Boolean)
+  .sort((a, b) => a - b);
 let lineupNext = null;
-const nextYear = years.at(-1) + 1;
-try {
-  const lineup = await buildLineup(nextYear);
+let lineupDone = null;
+if (lineupYears.length) {
+  const lineup = await buildLineup(lineupYears.at(-1));
   await writeFile(path.join(ROOT, "docs", "lineup.json"), JSON.stringify(lineup));
-  lineupNext = { year: lineup.year, nBeers: lineup.beers.length, nPeople: lineup.participants.length };
-  console.log(`docs/lineup.json: ${lineup.beers.length} øl, ${lineup.beers.filter((b) => b.history.length).length} smakt før`);
-  for (const b of lineup.beers.filter((b) => b.history.length))
-    console.log(`  ${b.name} ← ${b.history.map((h) => `${h.y} ${h.name} (${h.avg})`).join("; ")}`);
-} catch (e) {
-  if (e.code !== "ENOENT") throw e;
+  if (lineup.year > years.at(-1)) lineupNext = { year: lineup.year, nBeers: lineup.beers.length, nPeople: lineup.participants.length };
+  else lineupDone = lineup.year;
+  console.log(`docs/lineup.json (${lineup.year}): ${lineup.beers.length} øl, ${lineup.beers.filter((b) => b.history.length).length} smakt før`);
 }
+
+// Kveldsrapportar for alle år som er registrerte i appen
+const evenings = [];
+for (const y of years) {
+  const e = await buildEvening(y);
+  if (!e) continue;
+  await writeFile(path.join(ROOT, "docs", "kveld", String(y), "data.json"), JSON.stringify(e));
+  evenings.push({ year: y, photo: e.photos[0] ? `kveld/${y}/${e.photos[0]}` : null });
+  console.log(`docs/kveld/${y}/: ${e.beers.length} øl, ${e.quotes.length} sitat, ${e.incidents.length} hendingar, ${e.photos.length} bilete`);
+}
+await writeFile(path.join(ROOT, "docs", "kveld", "index.json"), JSON.stringify({ years: evenings.map((e) => e.year) }));
 
 const out = {
   generated: new Date().toISOString().slice(0, 10),
@@ -406,6 +580,8 @@ const out = {
   breweries,
   quotes,
   lineupNext,
+  lineupDone,
+  evenings,
 };
 await writeFile(path.join(ROOT, "docs", "data.json"), JSON.stringify(out));
 console.log(

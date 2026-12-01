@@ -108,6 +108,14 @@
     const evTotal = (k) => sum(Object.values(D.events[k] ?? {}).flatMap((m) => Object.values(m)));
     const yearByNum = Object.fromEntries(D.years.map((y) => [y.year, y]));
     $("#gen").textContent = D.generated;
+    $("#span").textContent = `${D.years[0].year}–${D.years.at(-1).year}`;
+    $("#nPeople").textContent = D.people.length;
+    const evenings = new Set((D.evenings ?? []).map((e) => e.year));
+    const latestEvening = D.evenings?.at(-1);
+    if (latestEvening) {
+      $("#navEvening").hidden = false;
+      $("#navEvening").textContent = `🕯️ Kvelden ${latestEvening.year}`;
+    }
 
     // ----- Teljarar -----
     const counters = [
@@ -138,7 +146,7 @@
       const b = document.createElement("button");
       b.className = "door";
       b.innerHTML = `<span class="deco">${DECO[i % DECO.length]}</span><span class="yr">${y.year}</span>
-        <span class="meta"><b>${y.nBeers}</b> øl · <b>${y.participants.length}</b> smakarar<br>snitt <b>${nf(y.avg)}</b></span>`;
+        <span class="meta"><b>${y.nBeers}</b> øl · <b>${y.participants.length}</b> smakarar<br>snitt <b>${nf(y.avg)}</b>${evenings.has(y.year) ? "<br>📖 kveldsrapport" : ""}</span>`;
       b.addEventListener("click", () => openYear(y.year, b));
       advent.appendChild(b);
     });
@@ -168,7 +176,8 @@
       det.hidden = false;
       det.innerHTML = `
         <div class="yd-head"><h3>${year}</h3>
-          <span class="small">${y.nBeers} øl · snitt ${nf(y.avg)}${y.start ? ` · ${clock(y.start)}–${clock(y.end)}` : ""}${y.homeCount ? ` · ${y.homeCount} heimabrygg` : ""}</span></div>
+          <span class="small">${y.nBeers} øl · snitt ${nf(y.avg)}${y.start ? ` · ${clock(y.start)}–${clock(y.end)}` : ""}${y.homeCount ? ` · ${y.homeCount} heimabrygg` : ""}</span>
+          ${evenings.has(year) ? `<a href="kveld.html?år=${year}"><b>📖 Les heile kveldsrapporten med tidslinje →</b></a>` : ""}</div>
         <div class="yd-grid">
           <div><h4>Rundt bordet</h4><div class="pills">${y.participants.map((p) => `<span class="pill">${esc(p)}</span>`).join("")}</div>
             ${ev.length ? `<h4 style="margin-top:1rem">Kaos</h4><ul class="small" style="padding-left:1.1rem;margin:0">${ev.join("")}</ul>` : ""}</div>
@@ -466,7 +475,7 @@
             <p>💀 <b>Lågaste karakter:</b> ${nf(p.worst.s)} til ${esc(p.worst.name)} (${p.worst.y}). Bordet gav ${nf(p.worst.avg)}.</p>
             ${rankBias ? `<p>⚖️ Nr. <b>${rankBias}</b> av ${reg.length} på snillheitsskalaen (minst 40 karakterar).</p>` : ""}
             ${evs.length ? `<p>🧻 <b>Kaoskonto:</b> ${evs.map(([k, v]) => `${D.catLabels[k]} ${int(v)}`).join(" · ")}</p>` : ""}
-            ${p.events.pulse ? `<p>❤️ Puls i 2025: <b>${p.events.pulse}</b></p>` : ""}
+            ${Object.keys(p.events.pulse ?? {}).length ? `<p>❤️ Puls: ${Object.entries(p.events.pulse).map(([y, v]) => `<b>${v}</b> i ${y}`).join(", ")}</p>` : ""}
           </div>`;
       };
       sel.onchange = show;
@@ -598,11 +607,17 @@
       b.classList.add("shake");
     };
 
-    // ----- Neste år -----
+    // ----- Neste år / siste kveld -----
     if (D.lineupNext) {
       $("#next").innerHTML = `<h3>🎄 Kapittel ${D.years.length + 1}: ${D.lineupNext.year}</h3>
         <p><b>${D.lineupNext.nBeers}</b> øl står klare. Kven tek gullet i år, og kven sølar mest?</p>
         <p style="margin-top:1rem"><a href="lineup.html"><b>🎁 Sjå kva som kjem →</b></a></p>`;
+    } else if (latestEvening) {
+      const y = yearByNum[latestEvening.year];
+      $("#next").innerHTML = `${latestEvening.photo ? `<img src="${esc(latestEvening.photo)}" alt="Frå kvelden ${y.year}" loading="lazy" style="width:100%;border-radius:12px;margin-bottom:1rem;display:block">` : ""}
+        <h3>🕯️ Kvelden ${y.year}</h3>
+        <p>${y.nBeers} øl, ${y.participants.length} smakarar og ein vinnar: <b>${esc(y.top[0].name)}</b> (${nf(y.top[0].avg)}).</p>
+        <p style="margin-top:1rem"><a href="kveld.html"><b>📖 Les heile kvelden, øl for øl →</b></a>${D.lineupDone === y.year ? ` · <a href="lineup.html">🎁 Lineupen</a>` : ""}</p>`;
     } else $("#next").remove();
 
     // Innfading
@@ -635,7 +650,9 @@
     const zero = D.beers.find((b) => b.abv === 0);
     if (zero) F.push(`Det alkoholfrie ${zero.name} (${zero.y}) fekk ${nf(zero.avg)}, betre enn ${Math.round((beers.filter((b) => b.avg < zero.avg).length / beers.length) * 100)} % av alle øla nokon gong.`);
     const worst = sorted.at(-1);
-    F.push(`Det dårlegaste ølet nokon gong er <b>${worst.name}</b> (${worst.y}) med ${nf(worst.avg)}. Namnet seier det meste.`);
+    F.push(`Det dårlegaste ølet nokon gong er <b>${worst.name}</b> (${worst.y}) med ${nf(worst.avg)}.${/ekle/i.test(worst.name) ? " Namnet seier det meste." : ""}`);
+    const sub1 = beers.filter((b) => b.avg < 1);
+    if (sub1.length) F.push(`Berre ${sub1.length === 1 ? "eitt" : sub1.length} øl har fått snitt under 1: ${sub1.map((b) => `<b>${esc(b.name)}</b> (${b.y}, ${nf(b.avg)})`).join(", ")}.`);
     const ev = D.events.fart?.[2021];
     if (ev) F.push(`I 2021 vart det loggført <b>${sum(Object.values(ev))}</b> tilfelle av fising/hikking/gupling. ${Object.entries(ev).sort((a, b) => b[1] - a[1])[0][0]} stod for mesteparten.`);
     const sp = D.events.spill?.[2017];
@@ -650,7 +667,12 @@
     F.push(`Sterkaste øl: <b>${strongest.name}</b> på ${nf(strongest.abv, 1)} %.`);
     const alwaysThere = D.people.filter((p) => p.years.length === D.years.length).map((p) => p.name);
     F.push(`Berre ${alwaysThere.join(", ").replace(/, ([^,]*)$/, " og $1")} har vore med på <b>alle ${D.years.length}</b> kveldane.`);
-    F.push(`Mjøstølen-ølet «Nytelse frå Nissemor» (2025) fekk ${nf(D.beers.find((b) => /Nytelse/.test(b.name))?.avg)}, det beste heimabrygget nokon gong.`);
+    const bestHome = beers.filter((b) => b.home).sort((a, b) => b.avg - a.avg)[0];
+    if (bestHome) F.push(`Det beste heimabrygget nokon gong er <b>${esc(bestHome.name)}</b> (${bestHome.y}) med ${nf(bestHome.avg)}.`);
+    const lastY = D.years.at(-1);
+    const lastBeers = beers.filter((b) => b.y === lastY.year);
+    const strongestLast = [...lastBeers].filter((b) => b.abv).sort((a, b) => b.abv - a.abv)[0];
+    if (strongestLast) F.push(`Sterkaste øl i ${lastY.year}: <b>${esc(strongestLast.name)}</b> på ${nf(strongestLast.abv, 1)} %. Det fekk ${nf(strongestLast.avg)}${lastY.top[0].name === strongestLast.name ? " og vann heile kvelden" : ""}.`);
     F.push(`Den same NRK-videoen har vore vist på smakinga i <b>seks</b> år. Det er ein tradisjon no.`);
     const pulse = D.events.pulse?.[2025];
     if (pulse) {

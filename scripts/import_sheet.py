@@ -276,9 +276,12 @@ def main():
         if not ws.title.isdigit():
             continue
         data = import_year(ws)
-        (OUT_DIR / f"{data['year']}.json").write_text(
-            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
+        target = OUT_DIR / f"{data['year']}.json"
+        if (ROOT / "data" / "events" / f"{data['year']}.json").exists() and target.exists():
+            # Året er registrert i appen (scripts/import_events.mjs) – ikkje skriv over med reknearket
+            data = json.loads(target.read_text(encoding="utf-8"))
+        else:
+            target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if data["beers"]:
             years.append(data["year"])
         for p in data["participants"]:

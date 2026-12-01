@@ -27,6 +27,15 @@ node server.mjs        # eller: npm start
 
 Alt blir lagra fortløpande i `data/events/<år>.json`, med tryggleikskopiar i `data/events/backups/` kvart minutt. Serveren lyttar berre på `localhost`, og ingenting krev internett. Lagringa toler at nettlesaren blir lukka eller at serveren blir starta på nytt.
 
+### Etter kvelden
+
+```sh
+npm run avslutt -- 2026   # data/events/2026.json -> data/history/2026.json (+ index.json og people.json)
+npm run side              # oppdaterer oppsummeringssida og kveldsrapporten
+```
+
+`import_events.mjs` gjer registreringa om til eit vanleg historikkår (rekkjefølgje etter innsjekk, sitat som kommentarar, hendingar og puls). Bilete frå kvelden legg du nedskalerte i `data/photos/<år>-*.jpg` (rundt 1800 px breie). Det første blir toppbiletet i kveldsrapporten. `import_sheet.py` skriv ikkje over år som har ei fil i `data/events/`.
+
 ### Slette testdata
 
 ```sh
@@ -49,8 +58,10 @@ data/
   videos/                  Lokale videofiler (blir ikkje lagde i git)
   products/<varenr>.json   Produktinfo henta frå Vinmonopolet
   products/images/         Produktbilete frå Vinmonopolet
+  photos/<år>-*.jpg        Bilete frå kvelden (nedskalerte), blir brukte i kveldsrapporten
 scripts/
   import_sheet.py          Reknearket -> data/history
+  import_events.mjs        Kvelden i appen -> data/history (køyr etter kvelden)
   vinmonopolet.mjs         Hentar produktinfo og bilete frå Vinmonopolet
 ```
 
@@ -60,7 +71,7 @@ scripts/
 npm run side          # lagar docs/data.json frå data/history
 ```
 
-Sida ligg i `docs/` (statisk HTML/CSS/JS utan avhengigheiter). Pages kan publisere anten frå `/docs` eller frå rota. `index.html` i rota sender vidare til `docs/`. Køyr `npm run side` på nytt etter at eit nytt år er lagt til i `data/history/`, og etter endringar i lineupen. `docs/lineup.html` viser øla i `data/lineup/<neste år>.json`, med bilete kopierte til `docs/lineup-img/`. Sitata på sida er handplukka i `scripts/build_site.mjs`, sidan rådataa inneheld mykje som ikkje passar på ei offentleg side.
+Sida ligg i `docs/` (statisk HTML/CSS/JS utan avhengigheiter). Pages kan publisere anten frå `/docs` eller frå rota. `index.html` i rota sender vidare til `docs/`. Køyr `npm run side` på nytt etter at eit nytt år er lagt til i `data/history/`, og etter endringar i lineupen. `docs/lineup.html` viser øla i den nyaste `data/lineup/<år>.json`, med bilete kopierte til `docs/lineup-img/`. Før kvelden er ho ein teaser. Etterpå viser ho fasiten (rekkjefølgje, snitt og plassering) for kvart øl. `docs/kveld.html` er kveldsrapporten med tidslinje, kåringar, karakterkart og puls. Han blir laga for alle år som finst i `data/events/` (`docs/kveld/<år>/`), og `kveld.html?år=2026` vel år. Sitat som ikkje skal med i rapporten, står i `HIDDEN_QUOTES` i `scripts/build_site.mjs`, og sitat som skal sensurerast, står i `CENSORED_QUOTES`. Sitata på sida er handplukka i `scripts/build_site.mjs`, sidan rådataa inneheld mykje som ikkje passar på ei offentleg side.
 
 ## Importere historikken på nytt
 
