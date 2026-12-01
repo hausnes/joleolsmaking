@@ -495,6 +495,11 @@ async function buildEvening(year) {
     .filter((f) => f.startsWith(`${year}-`) && /\.(jpe?g|png|webp)$/i.test(f))
     .sort();
   for (const f of photos) await copyFile(path.join(photoDir, f), path.join(dir, f));
+  // Bilete/GIF-ar i tidslinja: data/photos/<år>.json { timeline: [{ file, caption, at? }] }.
+  // Utan «at» hamnar dei rett før «Kvelden er over».
+  const moments = ((await read(`data/photos/${year}.json`).catch(() => null))?.timeline ?? [])
+    .map(({ file, caption = "", at = null }) => ({ file, caption, at }));
+  for (const m of moments) await copyFile(path.join(photoDir, m.file), path.join(dir, m.file));
 
   const state = { ...ev, beers: ev.beers };
   const awards = Stats.awards(state).map(({ beers: bs, ...a }) => ({
@@ -519,6 +524,7 @@ async function buildEvening(year) {
     participants: ev.participants,
     newcomers: ev.participants.filter((p) => !people.find((q) => q.name === canon(p))?.years.some((y) => y < year)),
     photos,
+    moments,
     beers: list,
     incidents: ev.incidents
       .filter((i) => i.person)

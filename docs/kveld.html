@@ -56,6 +56,9 @@
     .tl-item.minor .tl-time { color: var(--faint); font-weight: 600; font-size: .88rem; padding-top: .6rem; }
     .tl-note { padding: .55rem .9rem; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px dashed var(--line); font-size: .92rem; color: var(--muted); }
     .tl-note b { color: var(--ink); }
+    .tl-media { margin: 0; max-width: 36rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: rgba(255,255,255,.035); }
+    .tl-media img { display: block; width: 100%; height: auto; }
+    .tl-media figcaption { padding: .55rem .9rem; font-size: .92rem; color: var(--muted); }
     .tl-note.pulse { border-style: solid; border-color: rgba(255,107,94,.35); background: rgba(217,67,59,.07); }
     .tl-note .pills { margin-top: .45rem; }
     .tl-note .pill.max { background: rgba(255,107,94,.3); color: #fff; }
@@ -454,6 +457,7 @@
       for (const q of K.quotes.filter((q) => q.nr == null)) items.push({ t: ms(q.at), kind: "quote", q });
       // Hendingar i ein pause hamnar i pausen, ikkje på ølet før
       const inPause = (iso) => pauses.find((p) => ms(iso) > ms(p.from) && ms(iso) < ms(p.to));
+      (K.moments ?? []).forEach((m, i) => items.push({ t: m.at ? ms(m.at) : endMs + i / 100, kind: "moment", m }));
       items.push({ t: endMs + 1, kind: "end" });
       items.sort((a, b) => a.t - b.t);
 
@@ -529,6 +533,7 @@
             ${chaos.length ? `<div class="chaos" style="margin-top:.5rem">${chaos.map(chaosChip).join("")}</div>` : ""}</div></div>`;
         }
         if (it.kind === "quote") return `<div class="tl-item minor" data-kind="quote"><div class="tl-time">${clock(it.q.at)}</div><div class="tl-note"><ul class="says"><li>«${esc(it.q.text)}»<small>${esc(it.q.person ?? "")}</small></li></ul></div></div>`;
+        if (it.kind === "moment") return `<div class="tl-item minor" data-kind="moment"><div class="tl-time">${it.m.at ? clock(it.m.at) : "📸"}</div><figure class="tl-media"><img src="${base}${esc(it.m.file)}" alt="${esc(it.m.caption || "Frå kvelden")}" loading="lazy">${it.m.caption ? `<figcaption>${esc(it.m.caption)}</figcaption>` : ""}</figure></div>`;
         if (it.kind === "end") return `<div class="tl-item" data-kind="end"><div class="tl-time">${clock(new Date(endMs).toISOString())}</div><div class="tl-note">🏁 <b>Kvelden er over.</b> ${B.length} øl, ${allScores.length} karakterar og ${K.incidents.length} loggførte hendingar seinare. Kåringane rulla over storskjermen, og ${esc(winner.name)} kunne kallast årets joleøl ${K.year}.</div></div>`;
         return "";
       };

@@ -34,7 +34,7 @@ npm run avslutt -- 2026   # data/events/2026.json -> data/history/2026.json (+ i
 npm run side              # oppdaterer oppsummeringssida og kveldsrapporten
 ```
 
-`import_events.mjs` gjer registreringa om til eit vanleg historikkår (rekkjefølgje etter innsjekk, sitat som kommentarar, hendingar og puls). Bilete frå kvelden legg du nedskalerte i `data/photos/<år>-*.jpg` (rundt 1800 px breie). Det første blir toppbiletet i kveldsrapporten. `import_sheet.py` skriv ikkje over år som har ei fil i `data/events/`.
+`import_events.mjs` gjer registreringa om til eit vanleg historikkår (rekkjefølgje etter innsjekk, sitat som kommentarar, hendingar og puls). Bilete frå kvelden legg du nedskalerte i `data/photos/<år>-*.jpg` (rundt 1800 px breie). Det første blir toppbiletet i kveldsrapporten. Bilete og GIF-ar som skal stå i tidslinja, legg du i `data/photos/<år>.json` (`{ "timeline": [{ "file", "caption", "at"? }] }`). Utan `at` hamnar dei rett før «Kvelden er over». `import_sheet.py` skriv ikkje over år som har ei fil i `data/events/`.
 
 ### Slette testdata
 
