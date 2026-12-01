@@ -1,0 +1,1381 @@
+{
+  "year": 2026,
+  "version": 390,
+  "updatedAt": "2026-11-28T23:47:50.316Z",
+  "participants": [
+    "Svein",
+    "Brita",
+    "Reid",
+    "Liv Kjersti",
+    "Jo Bjørnar",
+    "Rannveig",
+    "Knut",
+    "Stian",
+    "Stine"
+  ],
+  "beers": [
+    {
+      "id": "vmp-194301",
+      "vinmonopoletId": "194301",
+      "name": "Kinn Tomasmesse",
+      "brewery": "Kinn Bryggeri AS",
+      "style": "Klosterstil",
+      "abv": 10.5,
+      "volumeCl": 75,
+      "price": 139.9,
+      "litrePrice": 186.53,
+      "country": "Norge",
+      "color": "Mørk brun.",
+      "smell": "Aroma med nøtter, karamell, sitrus, gran og krydder..",
+      "taste": "Konsentrasjon og balanse.",
+      "goodFor": [
+        "Aperitiff",
+        "Ost",
+        "Dessert"
+      ],
+      "characteristics": {
+        "fylde": 10,
+        "friskhet": 5,
+        "bitterhet": 5
+      },
+      "image": "products/images/194301.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Vestland/Kinn/Kinn-Tomasmesse/p/194301",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Jo Bjørnar": 4.5,
+        "Knut": 4.25,
+        "Stian": 4.5,
+        "Svein": 4.5,
+        "Stine": 4.5,
+        "Rannveig": 3.75,
+        "Liv Kjersti": 4,
+        "Reid": 4.5,
+        "Brita": 4.5
+      },
+      "startedAt": "2026-11-28T17:34:57.869Z",
+      "revealedAt": "2026-11-28T17:47:14.966Z"
+    },
+    {
+      "id": "vmp-19822702",
+      "vinmonopoletId": "19822702",
+      "name": "La Chouffe Christmas Edition",
+      "brewery": "Brasserie d'Achouffe",
+      "style": "Lys ale",
+      "abv": 8,
+      "volumeCl": 50,
+      "price": 88.9,
+      "litrePrice": 173.8,
+      "country": "Belgia",
+      "color": "Middels dyp oransjegul.",
+      "smell": "Aroma av lyst malt, krydder og urt, litt gjærbakst, fersken og eple.",
+      "taste": "Lys malt og brød, fersken fruktighet, litt krydder og urter, fyldig.",
+      "goodFor": [
+        "Skalldyr",
+        "Fisk",
+        "Lyst kjøtt"
+      ],
+      "characteristics": {
+        "fylde": 7,
+        "friskhet": 3,
+        "bitterhet": 4
+      },
+      "image": "products/images/19822702.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Belgia/La-Chouffe-Christmas-Edition/p/19822702",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Svein": 2.5,
+        "Stian": 3.25,
+        "Knut": 2.5,
+        "Jo Bjørnar": 3,
+        "Reid": 2.5,
+        "Brita": 2.5,
+        "Liv Kjersti": 3.25,
+        "Rannveig": 2,
+        "Stine": 2.75
+      },
+      "startedAt": "2026-11-28T21:27:36.228Z",
+      "revealedAt": "2026-11-28T21:40:25.168Z"
+    },
+    {
+      "id": "vmp-21108902",
+      "vinmonopoletId": "21108902",
+      "name": "Pomona Island x Dankhouse Well so could anyone DIPA",
+      "brewery": "Pomona Island Brew",
+      "style": "India pale ale",
+      "abv": 8.1,
+      "volumeCl": 44,
+      "price": 119.9,
+      "litrePrice": 272.5,
+      "country": "Storbritannia",
+      "color": "Dyp gul.",
+      "smell": "Sitrus og moden tropisk frukt.",
+      "taste": "Søt tropisk frukt, mango, grapefrukt, bitter avslutning.",
+      "goodFor": [
+        "Aperitiff",
+        "Storfe",
+        "Lam og sau"
+      ],
+      "characteristics": {
+        "fylde": 7,
+        "friskhet": 4,
+        "bitterhet": 5
+      },
+      "image": "products/images/21108902.own.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Storbritannia/Pomona-Island-x-Dankhouse-Well-so-could-anyone-DIPA/p/21108902",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Stian": 4.25,
+        "Rannveig": 4,
+        "Jo Bjørnar": 4,
+        "Svein": 4,
+        "Knut": 3.5,
+        "Reid": 3.75,
+        "Liv Kjersti": 4.25,
+        "Stine": 4.25,
+        "Brita": 4
+      },
+      "startedAt": "2026-11-28T20:55:19.812Z",
+      "revealedAt": "2026-11-28T21:00:58.809Z"
+    },
+    {
+      "id": "vmp-12269502",
+      "vinmonopoletId": "12269502",
+      "name": "Nøgne Ø Ekstra God Jul",
+      "brewery": "Nøgne Ø Det kompromissløse Bryggeri",
+      "style": "Spesial",
+      "abv": 15.5,
+      "volumeCl": 50,
+      "price": 109.9,
+      "litrePrice": 219.8,
+      "country": "Norge",
+      "color": "Mørk brun.",
+      "smell": "Aroma av tørket frukt, kandis, kaffe.",
+      "taste": "Tørket frukt, kandis, kaffe, varm.",
+      "goodFor": [
+        "Aperitiff",
+        "Ost",
+        "Dessert"
+      ],
+      "characteristics": {
+        "fylde": 8,
+        "friskhet": 4,
+        "bitterhet": 4
+      },
+      "image": "products/images/12269502.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Agder/Grimstad/N%C3%B8gne-%C3%98-Ekstra-God-Jul/p/12269502",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Rannveig": 2.5,
+        "Stian": 4.5,
+        "Knut": 4.75,
+        "Stine": 3.75,
+        "Svein": 5,
+        "Reid": 4.75,
+        "Liv Kjersti": 4.75,
+        "Brita": 4.75,
+        "Jo Bjørnar": 4.75
+      },
+      "startedAt": "2026-11-28T18:11:28.209Z",
+      "revealedAt": "2026-11-28T18:29:21.709Z"
+    },
+    {
+      "id": "vmp-21204602",
+      "vinmonopoletId": "21204602",
+      "name": "Rygr Nissepilt Gulrotkake & Jordbær Fatlagret",
+      "brewery": "RYGR Brygghus",
+      "style": "Surøl",
+      "abv": 6.5,
+      "volumeCl": 33,
+      "price": 121.8,
+      "litrePrice": 363.03,
+      "country": "Norge",
+      "color": "Oransje.",
+      "smell": "Gulrot og jordbær.",
+      "taste": "Gulrot, jordbær og syre.",
+      "goodFor": [
+        "Aperitiff",
+        "Ost",
+        "Dessert"
+      ],
+      "characteristics": {
+        "fylde": 7,
+        "friskhet": 8,
+        "bitterhet": 2
+      },
+      "image": "products/images/21204602.own.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Rogaland/Klepp/Rygr-Nissepilt-Gulrotkake-%26-Jordb%C3%A6r-Fatlagret/p/21204602",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Stian": 4.75,
+        "Rannveig": 4.25,
+        "Svein": 4,
+        "Brita": 4,
+        "Reid": 4.25,
+        "Liv Kjersti": 4.5,
+        "Knut": 4.5,
+        "Stine": 4,
+        "Jo Bjørnar": 4.25
+      },
+      "startedAt": "2026-11-28T18:00:50.423Z",
+      "revealedAt": "2026-11-28T18:09:31.198Z"
+    },
+    {
+      "id": "vmp-21085302",
+      "vinmonopoletId": "21085302",
+      "name": "Haandbryggeriet Fatlagret Julebukk",
+      "brewery": "Haandbryggeriet",
+      "style": "Spesial",
+      "abv": 10,
+      "volumeCl": 44,
+      "price": 106.9,
+      "litrePrice": 238.41,
+      "country": "Norge",
+      "color": "Mørk gyllen.",
+      "smell": "Malt, akevittkrydder og eikefat.",
+      "taste": "Krydder og maltsmak.",
+      "goodFor": [
+        "Storvilt",
+        "Ost",
+        "Dessert"
+      ],
+      "characteristics": {
+        "fylde": 4,
+        "friskhet": 8,
+        "bitterhet": 6
+      },
+      "image": "products/images/21085302.own.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Buskerud/Drammen/Haandbryggeriet-Fatlagret-Julebukk/p/21085302",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Reid": 3.5,
+        "Svein": 3.5,
+        "Jo Bjørnar": 3.5,
+        "Liv Kjersti": 3.5,
+        "Brita": 3.75,
+        "Stian": 4,
+        "Knut": 4,
+        "Stine": 3.25,
+        "Rannveig": 2.5
+      },
+      "startedAt": "2026-11-28T22:04:05.600Z",
+      "revealedAt": "2026-11-28T22:16:55.774Z"
+    },
+    {
+      "id": "vmp-21180302",
+      "vinmonopoletId": "21180302",
+      "name": "Amundsen Krampus Imperial Stout",
+      "brewery": "Amundsen Bryggeri",
+      "style": "Porter & stout",
+      "abv": 11.5,
+      "volumeCl": 44,
+      "price": 129.9,
+      "litrePrice": 290.68,
+      "country": "Norge",
+      "color": "Sort.",
+      "smell": "Aroma av kaffe, karamell, sjokolade og røstet malt.",
+      "taste": "Fyldig og søtlig, kremet, lang ettersmak med hint av krydder.",
+      "goodFor": [
+        "Aperitiff",
+        "Dessert"
+      ],
+      "characteristics": {
+        "fylde": 10,
+        "friskhet": 2,
+        "bitterhet": 2
+      },
+      "image": "products/images/21180302.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Oslo/Amundsen-Krampus-Imperial-Stout/p/21180302",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Stian": 4,
+        "Jo Bjørnar": 4.5,
+        "Svein": 4,
+        "Rannveig": 3,
+        "Reid": 4.75,
+        "Liv Kjersti": 5,
+        "Knut": 4.25,
+        "Brita": 5,
+        "Stine": 4
+      },
+      "startedAt": "2026-11-28T19:48:58.730Z",
+      "revealedAt": "2026-11-28T20:08:47.127Z"
+    },
+    {
+      "id": "vmp-21204402",
+      "vinmonopoletId": "21204402",
+      "name": "Raa Brewing Company Habanero Julestout",
+      "brewery": "Raa Brewing Company",
+      "style": "Porter & stout",
+      "abv": 10,
+      "volumeCl": 44,
+      "price": 113.9,
+      "litrePrice": 254.32,
+      "country": "Norge",
+      "color": "Sort.",
+      "smell": "Aroma av chili, lønnesirup, ristet kokos og mørk sirup.",
+      "taste": "Sødmefull smak av mørk kandissirup, lønnesirup og chili.",
+      "goodFor": [
+        "Aperitiff",
+        "Storfe",
+        "Ost"
+      ],
+      "characteristics": {
+        "fylde": 9,
+        "friskhet": 3,
+        "bitterhet": 5
+      },
+      "image": "products/images/21204402.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/%C3%98stfold/R%C3%A5de/Raa-Brewing-Company-Habanero-Julestout/p/21204402",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Stian": 4,
+        "Rannveig": 3,
+        "Jo Bjørnar": 3.5,
+        "Svein": 3.5,
+        "Reid": 2.75,
+        "Liv Kjersti": 3.75,
+        "Knut": 3.25,
+        "Stine": 3,
+        "Brita": 3.5
+      },
+      "startedAt": "2026-11-28T21:02:45.006Z",
+      "revealedAt": "2026-11-28T21:15:05.197Z"
+    },
+    {
+      "id": "vmp-18673802",
+      "vinmonopoletId": "18673802",
+      "name": "Monkey Brew Wild Hunt Christmas Red Lager",
+      "brewery": "Monkey Brew AS",
+      "style": "Red/amber",
+      "abv": 5.1,
+      "volumeCl": 44,
+      "price": 81.9,
+      "litrePrice": 181.59,
+      "country": "Norge",
+      "color": "Kobber.",
+      "smell": "Aroma av brød, søt kjeks, karamell, lett floral, julegran.",
+      "taste": "Karamell, brød, lett fruktig og blomster, tørr avslutning.",
+      "goodFor": [
+        "Storfe",
+        "Lam og sau",
+        "Svin"
+      ],
+      "characteristics": {
+        "fylde": 7,
+        "friskhet": 7,
+        "bitterhet": 7
+      },
+      "image": "products/images/18673802.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Tr%C3%B8ndelag/Trondheim/Monkey-Brew-Wild-Hunt-Christmas-Red-Lager/p/18673802",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Knut": 3,
+        "Stian": 3.75,
+        "Liv Kjersti": 2,
+        "Brita": 3,
+        "Stine": 3,
+        "Rannveig": 2.25,
+        "Reid": 3,
+        "Jo Bjørnar": 3,
+        "Svein": 3
+      },
+      "startedAt": "2026-11-28T23:21:16.368Z",
+      "revealedAt": "2026-11-28T23:31:06.794Z"
+    },
+    {
+      "id": "vmp-21085202",
+      "vinmonopoletId": "21085202",
+      "name": "Haandbryggeriet Premium Julebayer",
+      "brewery": "Haandbryggeriet",
+      "style": "Spesial",
+      "abv": 5.5,
+      "volumeCl": 44,
+      "price": 74.9,
+      "litrePrice": 165.68,
+      "country": "Norge",
+      "color": "Mørk gyllen mot svart.",
+      "smell": "Aroma av korn, karamell og brød.",
+      "taste": "Avstemt bitterhet.",
+      "goodFor": [
+        "Lyst kjøtt",
+        "Lam og sau",
+        "Storvilt"
+      ],
+      "characteristics": {
+        "fylde": 6,
+        "friskhet": 6,
+        "bitterhet": 6
+      },
+      "image": "products/images/21085202.own.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Buskerud/Drammen/Haandbryggeriet-Premium-Julebayer/p/21085202",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Svein": 3.5,
+        "Stian": 3.5,
+        "Liv Kjersti": 3.25,
+        "Rannveig": 3,
+        "Jo Bjørnar": 3.25,
+        "Reid": 3.5,
+        "Brita": 3.25,
+        "Knut": 3.25,
+        "Stine": 3
+      },
+      "startedAt": "2026-11-28T22:36:21.986Z",
+      "revealedAt": "2026-11-28T22:38:27.614Z"
+    },
+    {
+      "id": "vmp-18693902",
+      "vinmonopoletId": "18693902",
+      "name": "Amundsen Night Sleigher Double IPA",
+      "brewery": "Amundsen Bryggeri",
+      "style": "India pale ale",
+      "abv": 7.5,
+      "volumeCl": 44,
+      "price": 110.3,
+      "litrePrice": 246.14,
+      "country": "Norge",
+      "color": "Gyllen, uklar.",
+      "smell": "Frisk og fruktig aroma av blomster og sitrus.",
+      "taste": "Rik og fyldig, lang ettersmak. Toner av situs, furu og grapefrukt.",
+      "goodFor": [
+        "Aperitiff"
+      ],
+      "characteristics": {
+        "fylde": 4,
+        "friskhet": 7,
+        "bitterhet": 4
+      },
+      "image": "products/images/18693902.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Oslo/Amundsen-Night-Sleigher-Double-IPA/p/18693902",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Svein": 4.25,
+        "Brita": 4,
+        "Stian": 3.5,
+        "Rannveig": 3.75,
+        "Jo Bjørnar": 3.75,
+        "Reid": 4.5,
+        "Knut": 3.75,
+        "Stine": 3.5,
+        "Liv Kjersti": 3
+      },
+      "startedAt": "2026-11-28T19:19:50.184Z",
+      "revealedAt": "2026-11-28T19:23:54.184Z"
+    },
+    {
+      "id": "vmp-21042302",
+      "vinmonopoletId": "21042302",
+      "name": "Ølsmia Juletre",
+      "brewery": "Ølsmia",
+      "style": "Saison farmhouse ale",
+      "abv": 6.5,
+      "volumeCl": 33,
+      "price": 90,
+      "litrePrice": 272.73,
+      "country": "Norge",
+      "color": "Mørk kobber.",
+      "smell": "Gran, røyk, urter.",
+      "taste": "Gran, røyk, urter, frukt, malt.",
+      "goodFor": [
+        "Aperitiff",
+        "Småvilt",
+        "Storvilt"
+      ],
+      "characteristics": {
+        "fylde": 5,
+        "friskhet": 5,
+        "bitterhet": 5
+      },
+      "image": "products/images/21042302.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Oslo/%C3%98lsmia-Juletre/p/21042302",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Stian": 1,
+        "Rannveig": 0.5,
+        "Stine": 0.5,
+        "Jo Bjørnar": 0.25,
+        "Knut": 2,
+        "Liv Kjersti": 0.5,
+        "Svein": 0.75,
+        "Brita": 1,
+        "Reid": 0.75
+      },
+      "startedAt": "2026-11-28T22:50:06.642Z",
+      "revealedAt": "2026-11-28T22:51:07.990Z"
+    },
+    {
+      "id": "vmp-20016502",
+      "vinmonopoletId": "20016502",
+      "name": "Jåttå Riskrem",
+      "brewery": "Jåttå Gårdsbryggeri",
+      "style": "Surøl",
+      "abv": 6,
+      "volumeCl": 33,
+      "price": 81.9,
+      "litrePrice": 242.12,
+      "country": "Norge",
+      "color": "Dyp rød, uklar.",
+      "smell": "Aroma av bringebær, vanilje og jordbær.",
+      "taste": "Lett syrlig bringebær, sødme fra jordbær og vanilje.",
+      "goodFor": [
+        "Aperitiff"
+      ],
+      "characteristics": {
+        "fylde": 6,
+        "friskhet": 8,
+        "bitterhet": 1
+      },
+      "image": "products/images/20016502.own.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Rogaland/Stavanger/J%C3%A5tt%C3%A5-Riskrem/p/20016502",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Jo Bjørnar": 3.75,
+        "Stian": 2.5,
+        "Liv Kjersti": 4.25,
+        "Rannveig": 3.75,
+        "Svein": 4,
+        "Stine": 3,
+        "Reid": 3.75,
+        "Knut": 4,
+        "Brita": 3.5
+      },
+      "startedAt": "2026-11-28T21:16:48.670Z",
+      "revealedAt": "2026-11-28T21:26:38.338Z"
+    },
+    {
+      "id": "vmp-19899802",
+      "vinmonopoletId": "19899802",
+      "name": "Røros Bryggeri Wheat Christmas",
+      "brewery": "Røros Bryggeri",
+      "style": "Hveteøl",
+      "abv": 6.2,
+      "volumeCl": 33,
+      "price": 83.8,
+      "litrePrice": 247.88,
+      "country": "Norge",
+      "color": "Lys gyllen, lett uklar.",
+      "smell": "Fruktig aroma av hvetebakst, julekake og banan.",
+      "taste": "Kremet med balansert maltsødme.",
+      "goodFor": [
+        "Aperitiff",
+        "Lyst kjøtt",
+        "Ost"
+      ],
+      "characteristics": {
+        "fylde": 6,
+        "friskhet": 8,
+        "bitterhet": 3
+      },
+      "image": "products/images/19899802.own.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Tr%C3%B8ndelag/R%C3%B8ros/R%C3%B8ros-Bryggeri-Wheat-Christmas/p/19899802",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Knut": 3.25,
+        "Svein": 3.5,
+        "Jo Bjørnar": 3,
+        "Reid": 3.25,
+        "Stine": 3.25,
+        "Stian": 3,
+        "Rannveig": 3,
+        "Brita": 3.25,
+        "Liv Kjersti": 3
+      },
+      "startedAt": "2026-11-28T22:51:12.830Z",
+      "revealedAt": "2026-11-28T22:57:54.458Z"
+    },
+    {
+      "id": "vmp-16434701",
+      "vinmonopoletId": "16434701",
+      "name": "Damm Cerveza de Navidad 2024",
+      "brewery": "Damm",
+      "style": "Lys lager",
+      "abv": 6.5,
+      "volumeCl": 66,
+      "price": 97.9,
+      "litrePrice": 148.33,
+      "country": "Spania",
+      "color": "Ravgul.",
+      "smell": "Maltaroma med toner av humle og gjær.",
+      "taste": "Maltpreget. Fyldig.",
+      "goodFor": [
+        "Aperitiff",
+        "Lam og sau",
+        "Storvilt"
+      ],
+      "characteristics": {
+        "fylde": 8,
+        "friskhet": 7,
+        "bitterhet": 3
+      },
+      "image": "products/images/16434701.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Spania/Damm-Cerveza-de-Navidad-2024/p/16434701",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Stian": 2,
+        "Svein": 2.5,
+        "Jo Bjørnar": 2.25,
+        "Brita": 2.75,
+        "Liv Kjersti": 2.5,
+        "Knut": 2.5,
+        "Rannveig": 3,
+        "Stine": 3,
+        "Reid": 2.5
+      },
+      "startedAt": "2026-11-28T18:33:52.263Z",
+      "revealedAt": "2026-11-28T18:43:53.625Z"
+    },
+    {
+      "id": "vmp-14849602",
+      "vinmonopoletId": "14849602",
+      "name": "Salikatt Juleglød 2026",
+      "brewery": "Salikatt Bryggeri",
+      "style": "Klosterstil",
+      "abv": 10,
+      "volumeCl": 44,
+      "price": 129.9,
+      "litrePrice": 290.68,
+      "country": "Norge",
+      "color": "Dyp brun mot sort.",
+      "smell": "Aroma av mørk malt, rosin, knekk og sjokolade.",
+      "taste": "Malt, rosin, knekk og sjokolade.",
+      "goodFor": [
+        "Aperitiff",
+        "Lam og sau",
+        "Ost"
+      ],
+      "characteristics": {
+        "fylde": 9,
+        "friskhet": 6,
+        "bitterhet": 5
+      },
+      "image": "products/images/14849602.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Rogaland/Stavanger/Salikatt-Julegl%C3%B8d-2026/p/14849602",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Stian": 3.5,
+        "Knut": 3.25,
+        "Liv Kjersti": 0,
+        "Svein": 3.75,
+        "Rannveig": 3.25,
+        "Stine": 3,
+        "Jo Bjørnar": 3.5,
+        "Reid": 3.25,
+        "Brita": 1.25
+      },
+      "startedAt": "2026-11-28T23:11:00.495Z",
+      "revealedAt": "2026-11-28T23:20:52.175Z"
+    },
+    {
+      "id": "vmp-18666902",
+      "vinmonopoletId": "18666902",
+      "name": "7 Fjell Lys i Luken Julesaison",
+      "brewery": "7 Fjell Bryggeri",
+      "style": "Saison farmhouse ale",
+      "abv": 6.5,
+      "volumeCl": 33,
+      "price": 61.9,
+      "litrePrice": 187.58,
+      "country": "Norge",
+      "color": "Lys gyllen, uklar.",
+      "smell": "Aroma av krydder, sitrus og koriander, jordtoner.",
+      "taste": "Pepper, sitrusskall, koriander, tørr avslutning.",
+      "goodFor": [
+        "Aperitiff",
+        "Skalldyr",
+        "Lyst kjøtt"
+      ],
+      "characteristics": {
+        "fylde": 4,
+        "friskhet": 7,
+        "bitterhet": 3
+      },
+      "image": "products/images/18666902.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Vestland/Bergen/7-Fjell-Lys-i-Luken-Julesaison/p/18666902",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Svein": 3.5,
+        "Jo Bjørnar": 3.5,
+        "Brita": 3.5,
+        "Liv Kjersti": 3.5,
+        "Stine": 3.75,
+        "Stian": 4,
+        "Rannveig": 3.75,
+        "Knut": 3.5,
+        "Reid": 3.5
+      },
+      "startedAt": "2026-11-28T21:52:39.452Z",
+      "revealedAt": "2026-11-28T21:59:41.439Z"
+    },
+    {
+      "id": "vmp-21204502",
+      "vinmonopoletId": "21204502",
+      "name": "Rygr Yuleblòt Quadruple Christmas BA",
+      "brewery": "RYGR Brygghus",
+      "style": "Klosterstil",
+      "abv": 10.8,
+      "volumeCl": 33,
+      "price": 156.9,
+      "litrePrice": 469.39,
+      "country": "Norge",
+      "color": "Mørk brun.",
+      "smell": "Karamell, tørket frukt, malt.",
+      "taste": "Karamell, tørket frukt, malt.",
+      "goodFor": [
+        "Aperitiff",
+        "Ost"
+      ],
+      "characteristics": {
+        "fylde": 10,
+        "friskhet": 7,
+        "bitterhet": 3
+      },
+      "image": "products/images/21204502.own.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Rogaland/Klepp/Rygr-Yulebl%C3%B2t-Quadruple-Christmas-BA/p/21204502",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Svein": 4.5,
+        "Jo Bjørnar": 4.5,
+        "Reid": 4.5,
+        "Brita": 4.75,
+        "Liv Kjersti": 4.5,
+        "Rannveig": 3.25,
+        "Stian": 4,
+        "Stine": 3.5,
+        "Knut": 4.5
+      },
+      "startedAt": "2026-11-28T18:49:51.408Z",
+      "revealedAt": "2026-11-28T19:02:51.059Z"
+    },
+    {
+      "id": "vmp-11297102",
+      "vinmonopoletId": "11297102",
+      "name": "Ringnes Julebokk",
+      "brewery": "Ringnes",
+      "style": "Mørk lager",
+      "abv": 9,
+      "volumeCl": 33,
+      "price": 51.9,
+      "litrePrice": 157.27,
+      "country": "Norge",
+      "color": "Dyp gyllenbrun.",
+      "smell": "Sval, litt krydret aroma av mørk malt, karamell og kaffe, hint av tørket frukt, urt og nøtt.,",
+      "taste": "Sødmefull, røstet malt, tørket frukt, litt kaffe, sjokolade, humle og svale urter.",
+      "goodFor": [
+        "Storfe",
+        "Lam og sau",
+        "Svin"
+      ],
+      "characteristics": {
+        "fylde": 9,
+        "friskhet": 3,
+        "bitterhet": 5
+      },
+      "image": "products/images/11297102.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Akershus/Nittedal/Ringnes-Julebokk/p/11297102",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Stian": 4,
+        "Stine": 4.25,
+        "Rannveig": 3.5,
+        "Svein": 3.5,
+        "Jo Bjørnar": 4,
+        "Knut": 4,
+        "Reid": 3.75,
+        "Liv Kjersti": 3.5,
+        "Brita": 3.5
+      },
+      "startedAt": "2026-11-28T17:16:33.043Z",
+      "revealedAt": "2026-11-28T17:23:45.736Z"
+    },
+    {
+      "id": "vmp-9520801",
+      "vinmonopoletId": "9520801",
+      "name": "Kinn Julefred",
+      "brewery": "Kinn Bryggeri AS",
+      "style": "Scotch ale",
+      "abv": 6.5,
+      "volumeCl": 75,
+      "price": 122.9,
+      "litrePrice": 163.87,
+      "country": "Norge",
+      "color": "Dyp rødbrun.",
+      "smell": "Svalt aroma med preg av karamell, kaffe og tørket frukt.",
+      "taste": "Balansert, hint av sødme og sitrus.",
+      "goodFor": [
+        "Aperitiff",
+        "Storfe",
+        "Lam og sau"
+      ],
+      "characteristics": {
+        "fylde": 8,
+        "friskhet": 7,
+        "bitterhet": 7
+      },
+      "image": "products/images/9520801.jpg",
+      "url": "https://www.vinmonopolet.no/Land/Norge/Vestland/Kinn-Julefred/p/9520801",
+      "source": "pol",
+      "status": "done",
+      "scores": {
+        "Stian": 4,
+        "Svein": 4.25,
+        "Knut": 4,
+        "Liv Kjersti": 4,
+        "Brita": 4,
+        "Reid": 3.75,
+        "Jo Bjørnar": 4,
+        "Stine": 4,
+        "Rannveig": 3.5
+      },
+      "startedAt": "2026-11-28T19:33:51.492Z",
+      "revealedAt": "2026-11-28T19:48:42.579Z"
+    },
+    {
+      "id": "m-mx0hqie2-uvrca",
+      "vinmonopoletId": null,
+      "name": "Hausnesbrogg Jolastøl (2026)",
+      "brewery": "Hausnesbrogg",
+      "style": "Vossaøl / heimabrygg",
+      "abv": 8.3,
+      "image": "products/images/hausnesbrogg-jolastol-2026.jpg",
+      "source": "heimebrygg",
+      "description": "Brakje frå Olastøl, pilsner- og München-malt, Rivenes-kveik, Cascade-, Amarillo- og Chinook-humle, og vatn frå nyebrønnen. Impulsbrygging – færre deltakarar enn vanleg, men Hausneskarane var på plass.",
+      "untappdUrl": "https://untappd.com/b/hausnesbrogg-jolastol-2026/7655739",
+      "historyNames": [
+        "Hausnesbrogg&Mjøstølen bryggeri - Jolastøl (8%)"
+      ],
+      "status": "done",
+      "scores": {
+        "Stian": 3,
+        "Rannveig": 4,
+        "Reid": 3.5,
+        "Knut": 3.25,
+        "Stine": 1.25,
+        "Svein": 4.75,
+        "Brita": 4.75,
+        "Jo Bjørnar": 4.5,
+        "Liv Kjersti": 4
+      },
+      "startedAt": "2026-11-28T16:55:00.000Z",
+      "revealedAt": "2026-11-28T17:06:17.448Z"
+    },
+    {
+      "id": "m-mx0hqie2-6d836",
+      "vinmonopoletId": null,
+      "name": "Hausnesbrogg Smårips",
+      "brewery": "Hausnesbrogg",
+      "style": "Farmhouse ale / heimabrygg",
+      "abv": 5.5,
+      "image": "products/images/hausnesbrogg-smarips.jpg",
+      "source": "heimebrygg",
+      "description": "10 liter som ikkje fekk plass under Jolastøl-brygginga, og fekk sine tilmålte 2 timar aleine i storkjelen på kjøkkenet. Eksperimenteringsoffiseren heiv i rips- og solbærsaft og honning. Amarillo, Cascade og Tettnanger. Umiddelbar reaksjon frå bryggarane: «Uff, og urk.»",
+      "untappdUrl": "https://untappd.com/b/hausnesbrogg-smarips/7656923",
+      "status": "done",
+      "scores": {
+        "Stian": 0.5,
+        "Svein": 1,
+        "Liv Kjersti": 2,
+        "Knut": 1,
+        "Stine": 0.5,
+        "Reid": 1.25,
+        "Rannveig": null,
+        "Jo Bjørnar": 1,
+        "Brita": 2
+      },
+      "startedAt": "2026-11-28T22:42:00.000Z",
+      "revealedAt": "2026-11-28T22:45:25.666Z"
+    },
+    {
+      "id": "m-mx0hqie2-dv1hs",
+      "vinmonopoletId": null,
+      "name": "Arvid Kvaløy Red Amber Ale",
+      "brewery": "Arvid Kvaløy",
+      "style": "Red Amber Ale / heimabrygg",
+      "abv": 6.5,
+      "image": "products/images/arvid-kvaloy-red-amber-ale.jpg",
+      "source": "heimebrygg",
+      "description": "Reid sin kompis har brygga ein overraskelse, og me får alle ta del i dette store spaningsmomentet!",
+      "untappdUrl": null,
+      "status": "done",
+      "scores": {
+        "Stian": 3.75,
+        "Stine": 4,
+        "Knut": 4,
+        "Rannveig": 4,
+        "Jo Bjørnar": 3.5,
+        "Svein": 3.75,
+        "Brita": 4,
+        "Reid": 4,
+        "Liv Kjersti": 4
+      },
+      "startedAt": "2026-11-28T17:51:16.338Z",
+      "revealedAt": "2026-11-28T17:55:43.789Z"
+    },
+    {
+      "id": "m-mx0hqie2-unfc4",
+      "vinmonopoletId": null,
+      "name": "Hansa Juleøl",
+      "brewery": "Hansa Borg Bryggerier",
+      "style": "Juleøl (mørk lager)",
+      "abv": 4.7,
+      "image": "products/images/hansa-juleol.jpg",
+      "source": "butikk",
+      "description": "Eit mørkt og fyldig øl med balansert bitterheit. Karamell- og bayermalt gir aromatisk sødme. Sødme 5, fruktigheit 4, bitterheit 5 (Hansa sin skala). Passar til pinnekjøtt og juleribbe. Serverast ved 4–7 °C.",
+      "untappdUrl": null,
+      "historyNames": [
+        "Hansa - Juleøl (4,7%)",
+        "Hansa bryggeri - Juleøl (4,7%)",
+        "Hansa - Juleøl (4,5%)",
+        "Hansa Juleøl"
+      ],
+      "status": "done",
+      "scores": {
+        "Stian": 3.5,
+        "Rannveig": 4,
+        "Jo Bjørnar": 3,
+        "Stine": 4,
+        "Svein": 3.25,
+        "Brita": 3.25,
+        "Knut": 2.75,
+        "Liv Kjersti": 3.75,
+        "Reid": 3.25
+      },
+      "startedAt": "2026-11-28T16:18:03.165Z",
+      "revealedAt": "2026-11-28T16:31:38.027Z"
+    },
+    {
+      "id": "m-mx0hqie2-o6he6",
+      "vinmonopoletId": null,
+      "name": "Hausnesbrogg Og Eg - Eg Kjem Frå Kinsarvik (2026)",
+      "brewery": "Hausnesbrogg og Mjøstølen bryggeri",
+      "style": "Kornøl / heimabrygg",
+      "abv": 7,
+      "image": "products/images/hausnesbrogg-og-eg-eg-kjem-fra-kinsarvik-2026.jpg",
+      "source": "heimebrygg",
+      "description": "Svein og Jo Bjørnar brygga med Vestnorsk Kulturakademi, ein mørk november-dag i 2026. Eit mørkt joleøl, med Cascade-humle.",
+      "untappdUrl": "https://untappd.com/b/hausnesbrogg-og-eg-eg-kjem-fra-kinsarvik-2026/7695991",
+      "historyNames": [
+        "Hausnesbrogg og Mjøstølen bryggeri - Og eg - eg kjem frå Kinsarvik (8,6%)"
+      ],
+      "status": "done",
+      "scores": {
+        "Stian": 2.5,
+        "Rannveig": 0.25,
+        "Stine": 1,
+        "Brita": 3.5,
+        "Knut": 2.5,
+        "Svein": 3,
+        "Reid": 3,
+        "Liv Kjersti": 2.75,
+        "Jo Bjørnar": 3.5
+      },
+      "startedAt": "2026-11-28T16:41:44.514Z",
+      "revealedAt": "2026-11-28T16:53:26.636Z"
+    },
+    {
+      "id": "m-mx0hqie2-1vxqv",
+      "vinmonopoletId": null,
+      "name": "Schous Juleøl",
+      "brewery": "Ringnes",
+      "style": "Juleøl",
+      "abv": 4.5,
+      "image": "products/images/schous-juleol.png",
+      "source": "butikk",
+      "description": "Ein moderne juleøl med litt lettare kropp og tydeleg smak av rista malt. Brygga med Saaz-humle, som i dei historiske oppskriftene til Schous. Smak og aroma av gjærfruktigheit og humle. Passar til all julemat.",
+      "untappdUrl": null,
+      "status": "done",
+      "scores": {
+        "Stian": 3.25,
+        "Rannveig": 3.75,
+        "Knut": 3.5,
+        "Jo Bjørnar": 3,
+        "Svein": 2.75,
+        "Reid": 3,
+        "Liv Kjersti": 3,
+        "Brita": 3,
+        "Stine": 3.25
+      },
+      "startedAt": "2026-11-28T22:58:57.964Z",
+      "revealedAt": "2026-11-28T23:10:42.551Z"
+    }
+  ],
+  "currentBeerId": "vmp-18673802",
+  "incidents": [
+    {
+      "id": "i-mx0m7puj-9ma9g",
+      "type": "offence",
+      "person": "Jo Bjørnar",
+      "at": "2026-11-28T16:18:58.843Z",
+      "beerId": "m-mx0hqie2-unfc4"
+    },
+    {
+      "id": "i-mx0m7qtl-2eco5",
+      "type": "offence",
+      "person": "Jo Bjørnar",
+      "at": "2026-11-28T16:19:00.105Z",
+      "beerId": "m-mx0hqie2-unfc4"
+    },
+    {
+      "id": "i-mx0nfjap-6mtam",
+      "type": "fart",
+      "person": "Jo Bjørnar",
+      "at": "2026-11-28T16:53:03.217Z",
+      "beerId": "m-mx0hqie2-o6he6"
+    },
+    {
+      "id": "i-mx0nfmnb-kzsf8",
+      "type": "fart",
+      "person": "Jo Bjørnar",
+      "at": "2026-11-28T16:53:07.559Z",
+      "beerId": "m-mx0hqie2-o6he6"
+    },
+    {
+      "id": "i-mx0pp6fl-wh9p1",
+      "type": "idiocy",
+      "person": "Rannveig",
+      "at": "2026-11-28T17:56:32.337Z",
+      "beerId": "m-mx0hqie2-dv1hs"
+    },
+    {
+      "id": "i-mx0ps67c-riwvw",
+      "type": "spill",
+      "person": "Liv Kjersti",
+      "at": "2026-11-28T17:58:52.008Z",
+      "beerId": "m-mx0hqie2-dv1hs"
+    },
+    {
+      "id": "i-mx0qc6sd-rk0cb",
+      "type": "toilet",
+      "person": "Jo Bjørnar",
+      "at": "2026-11-28T18:14:25.885Z",
+      "beerId": "vmp-12269502"
+    },
+    {
+      "id": "i-mx0qc94h-j16sr",
+      "type": "spill",
+      "person": "Reid",
+      "at": "2026-11-28T18:14:28.913Z",
+      "beerId": "vmp-12269502"
+    },
+    {
+      "id": "i-mx0rncp1-724c9",
+      "type": "spill",
+      "person": "Svein",
+      "at": "2026-11-28T18:51:06.373Z",
+      "beerId": "vmp-21204502"
+    },
+    {
+      "id": "i-mx0sjgmo-kn688",
+      "type": "toilet",
+      "person": "Stine",
+      "at": "2026-11-28T19:16:04.465Z",
+      "beerId": "vmp-21204502"
+    },
+    {
+      "id": "i-mx0w0d7b-iim59",
+      "type": "toilet",
+      "person": "Stian",
+      "at": "2026-11-28T20:53:12.027Z",
+      "beerId": "vmp-21180302"
+    },
+    {
+      "id": "i-mx0w0e62-a7j2c",
+      "type": "toilet",
+      "person": "Knut",
+      "at": "2026-11-28T20:53:13.277Z",
+      "beerId": "vmp-21180302"
+    },
+    {
+      "id": "i-mx0w0fdr-03r6a",
+      "type": "toilet",
+      "person": "Reid",
+      "at": "2026-11-28T20:53:14.847Z",
+      "beerId": "vmp-21180302"
+    },
+    {
+      "id": "i-mx0w0gob-1rv4v",
+      "type": "toilet",
+      "person": "Svein",
+      "at": "2026-11-28T20:53:16.523Z",
+      "beerId": "vmp-21180302"
+    },
+    {
+      "id": "i-mx0w0v6h-46oqu",
+      "type": "toilet",
+      "person": "Liv Kjersti",
+      "at": "2026-11-28T20:53:35.321Z",
+      "beerId": "vmp-21180302"
+    },
+    {
+      "id": "i-mx0w0w9k-hocwt",
+      "type": "toilet",
+      "person": "Brita",
+      "at": "2026-11-28T20:53:36.728Z",
+      "beerId": "vmp-21180302"
+    },
+    {
+      "id": "i-mx0zhpyl-5byhy",
+      "type": "spill",
+      "person": "Stian",
+      "at": "2026-11-28T22:30:40.557Z",
+      "beerId": "vmp-21085302"
+    },
+    {
+      "id": "i-mx0zj4pm-tzz09",
+      "type": "idiocy",
+      "person": "Stian",
+      "at": "2026-11-28T22:31:46.330Z",
+      "beerId": "vmp-21085302"
+    },
+    {
+      "id": "i-mx0zj6g9-i15pm",
+      "type": "spill",
+      "person": "Stian",
+      "at": "2026-11-28T22:31:48.585Z",
+      "beerId": "vmp-21085302"
+    },
+    {
+      "id": "i-mx0zjcdc-gjk5p",
+      "type": "idiocy",
+      "person": "Jo Bjørnar",
+      "at": "2026-11-28T22:31:56.256Z",
+      "beerId": "vmp-21085302"
+    },
+    {
+      "id": "i-mx109u6c-smfxo",
+      "type": "fart",
+      "person": "Stian",
+      "at": "2026-11-28T22:52:32.388Z",
+      "beerId": "vmp-19899802"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "q-mx0phvst-sznec",
+      "text": "Trur aldri eg har frose mindre i Granvin.",
+      "person": "Stian",
+      "at": "2026-11-28T17:50:51.965Z",
+      "beerId": "vmp-194301"
+    },
+    {
+      "id": "q-mx0pphnx-48pre",
+      "text": "E' det øl oppi?",
+      "person": null,
+      "at": "2026-11-28T17:56:46.894Z",
+      "beerId": "m-mx0hqie2-dv1hs"
+    },
+    {
+      "id": "q-mx0pv6d1-9r3ig",
+      "text": "Da e` jo glasur",
+      "person": "Liv Kjersti",
+      "at": "2026-11-28T18:01:12.181Z",
+      "beerId": "vmp-21204602"
+    },
+    {
+      "id": "q-mx0q271h-ue55m",
+      "text": "Ikkje kjøp dei i Arna!",
+      "person": "Stian",
+      "at": "2026-11-28T18:06:39.653Z",
+      "beerId": "vmp-21204602"
+    },
+    {
+      "id": "q-mx0qtblo-e6b5r",
+      "text": "Da e'kje kaffe",
+      "person": "Jo Bjørnar",
+      "at": "2026-11-28T18:27:45.276Z",
+      "beerId": "vmp-12269502"
+    },
+    {
+      "id": "q-mx0ra6tc-urtwp",
+      "text": "Dan va litt for lys.",
+      "person": "Stine",
+      "at": "2026-11-28T18:40:52.224Z",
+      "beerId": "vmp-16434701"
+    },
+    {
+      "id": "q-mx0rbme3-l70rf",
+      "text": "Da lar jeg bare dyna ligge her.",
+      "person": "Reid",
+      "at": "2026-11-28T18:41:59.067Z",
+      "beerId": "vmp-16434701"
+    },
+    {
+      "id": "q-mx0rcp5h-ef1iu",
+      "text": "Ser du forskjell på våre.",
+      "person": "Stian",
+      "at": "2026-11-28T18:42:49.301Z",
+      "beerId": "vmp-16434701"
+    },
+    {
+      "id": "q-mx0rfq51-a22jc",
+      "text": "Ska noko te å gjera eit overgrep då.",
+      "person": "Knut",
+      "at": "2026-11-28T18:45:10.549Z",
+      "beerId": "vmp-16434701"
+    },
+    {
+      "id": "q-mx0rh03m-y08zi",
+      "text": "Følte ikkje at rompehårene mine var joletradisjon.",
+      "person": "Jo Bjørnar",
+      "at": "2026-11-28T18:46:10.114Z",
+      "beerId": "vmp-16434701"
+    },
+    {
+      "id": "q-mx0rhh3u-4p0wm",
+      "text": "Glitterfitta.",
+      "person": "Liv Kjersti",
+      "at": "2026-11-28T18:46:32.154Z",
+      "beerId": "vmp-16434701"
+    },
+    {
+      "id": "q-mx0roqlq-sbu9j",
+      "text": "Mmmm. Det lukter mye lukt.",
+      "person": "Rannveig",
+      "at": "2026-11-28T18:52:11.054Z",
+      "beerId": "vmp-21204502"
+    },
+    {
+      "id": "q-mx0t6qtn-t6xv9",
+      "text": "Sei når de er svoltne. Eg har pylsa.",
+      "person": "Rannveig",
+      "at": "2026-11-28T19:34:10.763Z",
+      "beerId": "vmp-9520801"
+    },
+    {
+      "id": "q-mx0ubccn-7i48f",
+      "text": "Har vi hatt den?",
+      "person": "Rannveig",
+      "at": "2026-11-28T20:05:44.903Z",
+      "beerId": "vmp-21180302"
+    },
+    {
+      "id": "q-mx0w6far-j57tt",
+      "text": "Stoutete IPA.",
+      "person": "Stian",
+      "at": "2026-11-28T20:57:54.675Z",
+      "beerId": "vmp-21108902"
+    },
+    {
+      "id": "q-mx0wfejh-pgky2",
+      "text": "Det kommer frisk luft herfra.",
+      "person": "Rannveig",
+      "at": "2026-11-28T21:04:53.597Z",
+      "beerId": "vmp-21204402"
+    },
+    {
+      "id": "q-mx0xm84w-aznbj",
+      "text": "Skjedde ikkje så mykje i munnen.",
+      "person": "Stian",
+      "at": "2026-11-28T21:38:11.504Z",
+      "beerId": "vmp-19822702"
+    },
+    {
+      "id": "q-mx102dgx-dobsz",
+      "text": "No e` eg lei av øl.",
+      "person": null,
+      "at": "2026-11-28T22:46:44.145Z",
+      "beerId": "m-mx0hqie2-6d836"
+    },
+    {
+      "id": "q-mx10rysx-40kvj",
+      "text": "Når du Liv Kjersti lyser, så kjem eg med ein gong.",
+      "person": "Svein",
+      "at": "2026-11-28T23:06:38.193Z",
+      "beerId": "m-mx0hqie2-1vxqv"
+    },
+    {
+      "id": "q-mx11l3mx-t8fzo",
+      "text": "E` det nokon som har lyst til å bytte halabein med meg?",
+      "person": "Rannveig",
+      "at": "2026-11-28T23:29:17.482Z",
+      "beerId": "vmp-18673802"
+    }
+  ],
+  "pulse": {
+    "rounds": [
+      {
+        "id": "pr-mx0ma01v-mu6es",
+        "label": "Start",
+        "at": "2026-11-28T16:20:45.379Z",
+        "values": {
+          "Reid": 69,
+          "Knut": 58,
+          "Svein": 109,
+          "Liv Kjersti": 79,
+          "Stine": 76,
+          "Rannveig": 95,
+          "Jo Bjørnar": 95,
+          "Brita": 68,
+          "Stian": 75
+        }
+      },
+      {
+        "id": "pr-mx0tbvyq-l588i",
+        "label": "Jubileumsmåling",
+        "at": "2026-11-28T19:38:10.708Z",
+        "values": {
+          "Rannveig": 74,
+          "Jo Bjørnar": 85,
+          "Knut": 62,
+          "Svein": 92,
+          "Reid": 71,
+          "Brita": 76,
+          "Liv Kjersti": 81,
+          "Stian": 88,
+          "Stine": 80
+        }
+      },
+      {
+        "id": "pr-mx11s1ap-pdn2t",
+        "label": "Slutt",
+        "at": "2026-11-28T23:34:41.042Z",
+        "values": {
+          "Liv Kjersti": 89,
+          "Jo Bjørnar": 77,
+          "Svein": 98,
+          "Brita": 82,
+          "Reid": 73,
+          "Rannveig": 70,
+          "Knut": 66,
+          "Stian": 83,
+          "Stine": 80
+        }
+      }
+    ],
+    "guesses": {}
+  },
+  "tv": {
+    "mode": "dashboard",
+    "beerId": "vmp-18673802",
+    "awardIndex": 13,
+    "message": "Pylsa!",
+    "seq": 69,
+    "video": null,
+    "pulseRoundId": "pr-mx11s1ap-pdn2t"
+  },
+  "videos": [
+    {
+      "title": "Miniski 2005: Knut tryner",
+      "youtube": "Y9IMTu9FGjQ",
+      "start": 0
+    }
+  ]
+}
